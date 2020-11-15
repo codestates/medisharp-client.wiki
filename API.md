@@ -409,7 +409,7 @@ all {약이름}
 📥 Request
 ```
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
-medicine_name
+medicine_name: medicine_name
 ```
 📤 Response
 - 200: OK
