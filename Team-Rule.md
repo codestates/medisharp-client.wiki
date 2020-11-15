@@ -27,7 +27,8 @@ ex) sprint-1/issue-1
     > release/연습용 이슈 배포
 
  
-#### 3️⃣　PR Form
+#### 3️⃣　PR Form & Rule
+###### PR Form
 1. Title : **[Client or Server]/#issue number/내용**   
 2. Body : **내용/논의사항**   
 3. Sample_commit message
@@ -36,8 +37,7 @@ ex) sprint-1/issue-1
     >   
     > job 1 - 이슈 작성 완료  
 
-
-#### 3️⃣　-2 PR Rule
+###### PR Rule
 1. 리뷰어 모든 팀원으로 할당
 2. 모든 팀원 리뷰 완료 시 merge 진행
 3. 적어도 한 명이서 통신확인 한 이후에 merge 하기   
