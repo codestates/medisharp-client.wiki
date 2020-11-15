@@ -205,7 +205,7 @@ all {일자, 일정이름, time(알람),check}
 ### `POST` medicine
 > 날짜 클릭해서 알람 등록하기
 
-`http://localhost:4000/schedules                                                                                               /apply`
+`http://localhost:4000/schedules/apply`
 
 📥 Request
 ```
@@ -274,14 +274,33 @@ all {일정이름, 일자, time(알람)}
 ```
 
 ***
-### `DELETE` schedule
+### `DELETE` schedule_all
 > 해당 일정 삭제하기
 
-`http://localhost:4000/schedules/delete`
+`http://localhost:4000/schedules/deleteall`
 
 📥 Request
 ```
 schedule_title: schedule_title
+```
+📤 Response
+- 200: OK
+
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
+### `DELETE` scheduledate
+> 클릭한 날짜/해당 일정만 삭제하기
+
+`http://localhost:4000/schedules/deletedate`
+
+📥 Request
+```
+schedule_title: schedule_title
+clickdate: clickdate
 ```
 📤 Response
 - 200: OK
