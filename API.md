@@ -425,3 +425,46 @@ all {약정보}
 ```
 'err'
 ```
+
+***
+### `POST` logout
+> 로그아웃
+
+`http://localhost:4000/users/logout` 
+
+📥 Request 
+```
+redirect('/');
+```
+
+📤 Response
+- 200:OK
+```
+email: email
+```
+- 400
+```
+'you are currently not logined'
+```
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
+### `DELETE` userinfo
+> 회원탈퇴
+
+`http://localhost:4000/users/deleteuserinfo` 
+
+📥 Request 
+
+📤 Response
+- 200:OK
+```
+session.destroy()
+```
+- 500: Internal Server Error
+```
+'err'
+```
