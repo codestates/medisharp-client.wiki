@@ -37,6 +37,13 @@ ex) sprint-1/issue-1
     > job 1 - 이슈 작성 완료  
 
 
+#### 3️⃣　-2 PR Rule
+1. 리뷰어 모든 팀원으로 할당
+2. 모든 팀원 리뷰 완료 시 merge 진행
+3. 적어도 한 명이서 통신확인 한 이후에 merge 하기   
+4. 마지막 리뷰어가 merge하기
+
+
 #### 4️⃣　Issue Template
     ### ISSUE
     - Group:  `client`, `server`, `sr`
