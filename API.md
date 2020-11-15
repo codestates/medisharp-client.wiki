@@ -468,3 +468,29 @@ session.destroy()
 ```
 'err'
 ```
+
+***
+### `EDIT` userinfo
+> 회원정보수정
+
+`http://localhost:4000/users/edituserinfo` 
+
+📥 Request 
+```
+password: password,
+mobile : mobile
+```
+
+📤 Response
+- 200:OK
+```
+정보수정 완료
+```
+- 400
+```
+'you are currently not logined'
+```
+- 500: Internal Server Error
+```
+'err'
+```
