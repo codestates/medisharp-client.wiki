@@ -212,8 +212,8 @@ all {일자, 일정이름, time(알람),check}
 schedule_title: schedule_title
 start_date: start_date
 end_date: end_date
-medicine_name: medicine_name
-카메라 인식 여부 체크해주는 props
+medicine_name: medicine_name   
+use_cam: use_cam   
 cycle : cycle
 time : time
 ```
