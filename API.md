@@ -156,7 +156,8 @@ JWT 활용
 
 ***
 ### `GET` main_status
-> 로그인 후, 메인 페이지의 현재 상태를 보여준다
+> 로그인 후, 메인 페이지의 현재 상태를 보여준다. client에서 당일의 년,월,일, 인증으로 확인된 userId를 req로 GET요청을 하면 
+calendars DB에서 당일-7~당일의 userId의 일자, time(알람), check(복용여부)를 응답으로 준다.
 
 `http://localhost:4000/schedules/main`
 
