@@ -1,71 +1,99 @@
-### `POST` ID find
-> 가장 초기 메인 화면에서, 로그인 시도 시에, ID찾기 페이지로 이동해서, mobile과 가입한 이름 기준으로 ID찾음
+### `GET` ID find   
+> 가장 초기 메인 화면에서, 로그인 시도 시에, ID찾기 페이지로 이동해서, mobile과 가입한 이름 기준으로 ID찾음   
 
-`http://localhost:4000/users/findid` 
+`http://localhost:4000/users/email`    
 
-📥 Request 
-```
-fullname: fullname,
-mobile: mobile,
+📥 Request    
+```   
+full_name: full_name,   
+mobile: mobile,   
 ```
 
-📤 Response
-- 200:OK
+📤 Response   
+- 200:OK   
 ```
-email: email
+email: email   
 ```
-- 400
+- 404   
 ```
-"해당하는 유저 정보가 없습니다. 회원가입 혹은 소셜로그인을 시도해보세요"
+"해당하는 유저 정보가 없습니다. 회원가입 혹은 소셜로그인을 시도해보세요"   
 ```
-- 500: Internal Server Error
+- 500: Internal Server Error   
 ```
 'err'
 ```
 
 ***
-### `POST` PW find
-> 가장 초기 메인 화면에서, 로그인 시도 시에, PW찾기 페이지로 이동해서, email 기준으로 PW 찾음
+### `GET` find users   
+> 가장 초기 메인 화면에서, 로그인 시도 시에, PW찾기 페이지로 이동해서, email 기준으로 userid 찾고, 임시 비밀번호를 유저에게 보내주기   
 
-`http://localhost:4000/users/findpw` 
+`http://localhost:4000/users/id`    
 
-📥 Request 
+📥 Request    
 ```
 email: email,
 ```
 
-📤 Response
+📤 Response   
 - 200:OK
 ```
-password: password
+id: 해당 email을 가진 user의 id
 ```
-- 400
+- 400   
 ```
 "해당하는 유저 정보가 없습니다."
 ```
-- 500: Internal Server Error
+- 500: Internal Server Error   
 ```
 'err'
 ```
 
 ***
-### `POST` signup
-> 회원 가입 페이지
+### `PATCH` Edit pw   
+> 임시 비밀번호를 보냄과 동시에 users DB에서 비밀번호 수정해주기   
 
-`http://localhost:4000/users/signup` 
+`http://localhost:4000/users/password`    
 
-📥 Request 
+📥 Request    
+```
+id: id,   
+(변경할)password_to_edit: (변경할)password_to_edit
+
+```
+
+📤 Response   
+- 200:OK   
+```
+(변경된)password: (변경된)password
+```
+- 400   
+```
+"해당하는 유저 정보가 없습니다."
+```
+- 500: Internal Server Error   
+```
+'err'
+```
+
+
+***
+### `POST` signup   
+> 회원 가입 페이지   
+
+`http://localhost:4000/users/signup`    
+
+📥 Request    
 ```
 email: email,
-fullname: fullname,
+full_name: full_name,
 mobile: mobile,
 password: password
 login : basic
 ```
 
-📤 Response
-- 200: OK
-- 401 : 
+📤 Response   
+- 200: OK   
+- 409     
 ```
 '해당 이메일로는 이미 가입되어 있습니다'.
 ```
@@ -155,11 +183,65 @@ JWT 활용
 ```
 
 ***
-### `GET` main_status
-> 로그인 후, 메인 페이지의 현재 상태를 보여준다. client에서 당일의 년,월,일, 인증으로 확인된 userId를 req로 GET요청을 하면 
-calendars DB에서 당일-7~당일의 userId의 일자, time(알람), check(복용여부)를 응답으로 준다.
+### `GET` Get Today Checked   
+> main_status page에 들어가자마자 GET 요청을 보내어 <관리 메세지(ex. 어제는 총 6알 중 6알을 복용하셨군요)>를    
+계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.    
 
-`http://localhost:4000/schedules/main`
+`http://localhost:4000/schedules-dates/check?during=today`   
+
+📥 Request
+```
+today: today
+users_id: 인증방식으로 세션 유지되는 users_id 인증값
+```
+📤 Response   
+- 200: OK   
+```
+일주일치 {[check, check, check, check,...]}
+```
+- 401: Unauthorized   
+```
+'unvalid user'   
+```
+- 500: Internal Server Error
+```
+'err'
+```
+-> 통신정리   
+1. 클라에서 오늘 날짜를 보내줌   
+2. 서버에서 [오늘날짜-7,..., 오늘날짜] 계산   
+3. 위에서 나온 날짜들의 YY,MM,DD + userid 에 해당하는(즉 DB 서치할때 where 조건이 4개인거죠) check 값을 클라에 전달   
+
+
+
+***
+### `GET` Get Alarms List   
+> 달력 기준으로 유저의 복용 현황 보여주기   
+> 메인 페이지에서 오늘의 알람 리스틑 보여주기 / 캘린더 페이지에서 클릭한 날짜 알람리스트 보여주기
+
+`http://localhost:4000/schedules-dates/schedules-commons/alarm?during=today`   
+
+📥 Request   
+```
+date: (default 오늘날짜) / 이벤트 실행 시에, 날짜가 클릭한 날짜로 바뀌고 해당 API 실행
+users_id: 인증방식으로 세션 유지되는 users_id 인증값
+```
+📤 Response   
+- 200: OK   
+```
+{[check, time, {title, cycle, memo}],[check, time, {title, cycle, memo}],...} 
+```
+
+- 500: Internal Server Error   
+```
+'err'
+```
+
+***
+### `GET` Get Monthly Checked   
+> calendar page에 들어가자마자 GET 요청을 보내어 복용현황을 보내주어 달력에 색으로 표시해주기 위해 해당 월에 등록된 모든 알람의    check(bool) 값 데이터를 응답해주는 API이다.(default는 당월)   
+
+`http://localhost:4000/schedules-dates/check?during=month`   
 
 📥 Request
 ```
@@ -169,59 +251,138 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 📤 Response
 - 200: OK
 ```
-일주일치 {일자, time(알람),check}
-```
-- 401: Unauthorized
-```
-'unvalid user'
+{
 ```
 - 500: Internal Server Error
 ```
 'err'
 ```
+1. 클라에서 오늘 날짜를 보내줌   
+2. 서버에서는 오늘 날짜에서 YY,MM + userid /    
+    s_d DB 탐색해서 {[DD : 01 ,TT , check : T],[DD : 02, TT1 : 14:00 , check:F],   
+                   [DD:02 , TT2: 10:00 , check:T]] ....}   
+3. 서버에서 DD /TT sorting해서 드리기  
 
+
+###알람 등록 관련된 API
+ 
 ***
-### `GET` schedules_calendar
-> 달력 기준으로 유저의 복용 현황 보여주기
+### `POST` Post Medicine
+> 알람등록 시에, 약 정보 등록
 
-`http://localhost:4000/schedules/month`
+`http://localhost:4000/medicines`
 
 📥 Request
 ```
-month: this_month
-users_id: 인증방식으로 세션 유지되는 users_id 인증값
+medicine : medicine
+usersid : 세션으로 인증받은 usersid
 ```
 📤 Response
 - 200: OK
 ```
-all {일자, 일정이름, time(알람),check}
+medicine id : id
 ```
-
 - 500: Internal Server Error
 ```
 'err'
 ```
 
 ***
-### `POST` medicine
-> 날짜 클릭해서 알람 등록하기
+### `POST` Post Schedules Common
+> 일정정보(통합) 등록하기
 
-`http://localhost:4000/schedules/apply`
+`http://localhost:4000/schedules-commons`
+
+📥 Request
+```
+title
+memo
+start_date
+end_date
+cycle
+time(s_d DB에 전달)
+```
+📤 Response
+- 200: OK
+```
+schedules_common id : id
+```
+- 500: Internal Server Error
+```
+'err'
+```
+
+
+***
+### `POST` Post Schedules date
+> 일정정보(통합)기반으로 날짜/주기 계산해서 각 일자별 일정 등록하기
+
+`http://localhost:4000/schedules-commons/schedules-dates`
+
+📥 Request
+```
+schedules_common_id
+start_date
+end_date
+cycle
+time
+```
+->위의 데이터로 계산해서    
+각 날짜 : time : check 이 데이터들을 등록
+
+📤 Response
+- 200: OK
+```
+```
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
+### `POST` Post schedules_common_medicine
+> 위의 과정에서 전달된 id 값을 바탕으로 N:N 테이블에 id 값 저장
+
+`http://localhost:4000/schedules_common_medicines/{`
+
+📥 Request
+```
+schedules_common_id : schedules_common_id
+medicine_id : medicine_id
+
+```
+📤 Response
+- 200: OK
+```
+```
+- 500: Internal Server Error
+```
+'err'
+```
+
+###클릭한 날짜의 수정 페이지 구현하기
+
+***
+### `GET` Search schedule_common Alarm to Edit/Delete
+> 특정한 날짜의 일정을 클릭했을 경우, 해당일정 정보값 받아오기   
+> push check 페이지에서 schedule_common id 서치하는 통신에서 재사용
+
+`http://localhost:4000/schedules-commons`
 
 📥 Request
 ```
 schedule_title: schedule_title
+
+```
+📤 Response
+- 200: OK
+```
+id: schedule_common id
 start_date: start_date
 end_date: end_date
-medicine_name: medicine_name   
-use_cam: use_cam   
 cycle : cycle
-time : time
-```
-📤 Response
-- 200: OK
-```
-all {일정이름, 일자, time(알람)}
+memo : memo
+
 ```
 - 500: Internal Server Error
 ```
@@ -229,19 +390,22 @@ all {일정이름, 일자, time(알람)}
 ```
 
 ***
-### `GET` medicine_name
-> 일정 수정 페이지에서, 기등록된 약이름 받아오기
+### `GET` Get Clicked Day Checked/Time
+> 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 check값과 time값
 
-`http://localhost:4000/schedules/medicinename`
+`http://localhost:4000/schedules-dates/{schedules_common_id}`
 
 📥 Request
 ```
-schedule_title: schedule_title
+schedules_common_id : id
+date : 클릭한 날짜
+users_id : 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
 - 200: OK
 ```
-all {약이름}
+check
+time
 ```
 - 500: Internal Server Error
 ```
@@ -249,25 +413,22 @@ all {약이름}
 ```
 
 ***
-### `PUT` medicine
-> 해당 일정 수정하기
+### `GET` Get Clicked Day Medicine
+> 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 기등록된 약 정보
 
-`http://localhost:4000/schedules/edit`
+`http://localhost:4000/schedules-common_medicines/{schedules_common_id}`
 
 📥 Request
 ```
-before_schedule_title: before_schedule_title
-schedule_title: schedule_title
-start_date: start_date
-end_date: end_date
-medicine_name: medicine_name
-cycle : cycle
-time : time
+schedules_common_id : id
+users_id : 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
 - 200: OK
+schedules-common_medicines의 medicine_id 값을 기준으로   
+medicine DB를 include해서    
 ```
-all {일정이름, 일자, time(알람)}
+medicine name 
 ```
 - 500: Internal Server Error
 ```
@@ -275,17 +436,19 @@ all {일정이름, 일자, time(알람)}
 ```
 
 ***
-### `DELETE` schedule_all
-> 해당 일정 삭제하기
+### `DELETE` Delete Whole Cycle of schedule_common Alarms
+> 해당 일정 전체 삭제하기
 
-`http://localhost:4000/schedules/deleteall`
+`http://localhost:4000/schedules-commons/medicines/{삭제하고 싶은 알람의 id}/all`
 
 📥 Request
 ```
-schedule_title: schedule_title
+schedule_common id: id
 ```
 📤 Response
-- 200: OK
+- 200: OK   
+1) schedule_common id 해당 데이터를 기준으로, schedules_common_medicine DB 삭제하기
+2) schedule_common id 해당 데이터를 기준으로, schedules_date DB 삭제하기
 
 - 500: Internal Server Error
 ```
@@ -293,15 +456,16 @@ schedule_title: schedule_title
 ```
 
 ***
-### `DELETE` scheduledate
+### `DELETE` Delete just Clicked Alarm
 > 클릭한 날짜/해당 일정만 삭제하기
 
-`http://localhost:4000/schedules/deletedate`
+`http://localhost:4000/schedules-commons/schedules_dates/{삭제하고 싶은 알람의 id}`
 
 📥 Request
 ```
-schedule_title: schedule_title
+schedule_common id: id
 clickdate: clickdate
+uesr_id
 ```
 📤 Response
 - 200: OK
@@ -313,17 +477,17 @@ clickdate: clickdate
 
 
 ***
-### `PUT` check
-> 해당 날짜/시간의 일정을 true로 check해주기
+### `PATCH` check
+> 해당 날짜/시간의 일정을 true로 check해주기   
+> push check 값도 수정
 
-`http://localhost:4000/schedules/check`
+`http://localhost:4000/schedules_commons/schedules_dates/{schedule_common_id}/check`
 
 📥 Request
 ```
-schedule_title: schedule_title
+schedule_common id: id
 clickdate: clickdate
-userid: JWT로 인증된 현 유저 정보
-time : time
+uesr_id
 ```
 📤 Response
 - 200: OK
@@ -335,34 +499,12 @@ time : time
 'err'
 ```
 
-***
-### `PUT` check_push
-> 현재 push 온 일정을 true로 check해주기
-
-`http://localhost:4000/schedules/check/push`
-
-📥 Request
-```
-schedule_title: schedule_title
-today: today
-userid: JWT로 인증된 현 유저 정보
-time : time
-```
-📤 Response
-- 200: OK
-```
-{check :  True}
-```
-- 500: Internal Server Error
-```
-'err'
-```
 
 ***
-### `GET` mymedicine_camera
-> 내가 카메라로 등록한 약 현황 보기
+### `GET` Get My Medicine
+> 내가 등록한 약 현황 보기
 
-`http://localhost:4000/medicine/camera`
+`http://localhost:4000/medicines`
 
 📥 Request
 ```
@@ -371,7 +513,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 📤 Response
 - 200: OK
 ```
-all {약이름}
+all {약이름 , 카메라 인식여부 값}
 ```
 
 - 500: Internal Server Error
@@ -380,32 +522,61 @@ all {약이름}
 ```
 
 ***
-### `GET` mymedicine_write
-> 내가 직접 등록한 약 현황 보기
-
-`http://localhost:4000/medicine/write`
-
-📥 Request
-```
-users_id: 인증방식으로 세션 유지되는 users_id 인증값
-```
-📤 Response
-- 200: OK
-```
-all {약이름}
-```
-
-- 500: Internal Server Error
-```
-'err'
-```
-
-
-***
-### `GET` mymedicine_camera_info
+### `GET` Get My Medicine_camera_info
 > 내가 카메라로 등록한 약정보 자세하게 보기
+> 클라이언트에서 {약이름 , 카메라 인식여부 값} 해당 데이터를 가지고 있다가,   
+서버로 보내줄 약의 카메라 인식여부가 True인경우 해당 API
 
-`http://localhost:4000/medicine/camera/info`
+`http://localhost:4000/medicines/medicine_name/camera?true`
+
+📥 Request
+```
+users_id: 인증방식으로 세션 유지되는 users_id 인증값
+camera : true
+medicine_name: medicine_name
+```
+📤 Response
+- 200: OK
+```
+all {약정보}
+-> open api
+```
+
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
+### `GET` Get My Medicine_write_info
+> 내가 직접 등록한 약 현황 보기   
+> 클라이언트에서 {약이름 , 카메라 인식여부 값} 해당 데이터를 가지고 있다가,   
+서버로 보내줄 약의 카메라 인식여부가 False인 경우 해당 API
+
+`http://localhost:4000/medicines/medicine_name/camera?false`
+
+📥 Request
+```
+users_id: 인증방식으로 세션 유지되는 users_id 인증값
+camera : false
+medicine_name: medicine_name
+```
+📤 Response
+- 200: OK
+```
+all {약정보}
+```
+
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
+### `DELETE` delete My Medicine
+> 특정 약 삭제하기
+
+`http://localhost:4000/medicines`
 
 📥 Request
 ```
@@ -415,30 +586,7 @@ medicine_name: medicine_name
 📤 Response
 - 200: OK
 ```
-all {약정보}
-//open api에 요청 보내는 주체 정하기
-```
-
-- 500: Internal Server Error
-```
-'err'
-```
-
-***
-### `GET` mymedicine_write_info
-> 내가 직접 등록한 약 현황 보기
-
-`http://localhost:4000/medicine/write/info`
-
-📥 Request
-```
-users_id: 인증방식으로 세션 유지되는 users_id 인증값
-medicine_name : medicine_name
-```
-📤 Response
-- 200: OK
-```
-all {약정보}
+해당 약 삭제
 ```
 
 - 500: Internal Server Error
@@ -475,7 +623,7 @@ email: email
 ### `DELETE` userinfo
 > 회원탈퇴
 
-`http://localhost:4000/users/deleteuserinfo` 
+`http://localhost:4000/users` 
 
 📥 Request 
 
@@ -490,10 +638,10 @@ session.destroy()
 ```
 
 ***
-### `EDIT` userinfo
+### `PATCH` userinfo
 > 회원정보수정
 
-`http://localhost:4000/users/edituserinfo` 
+`http://localhost:4000/users` 
 
 📥 Request 
 ```
