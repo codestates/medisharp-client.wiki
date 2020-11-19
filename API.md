@@ -544,8 +544,8 @@ uesr_id
 
 ***
 ### `PATCH` check
-> 해당 날짜/시간의 일정을 true로 check해주기   
-> push check 값도 수정
+> 약 복용 여부 체크 박스 상태 변경을 위한 API. 해당 날짜/시간의 알람 check을 true->false or false->true로 상태변경 해주면 됨. 
+> push를 통한 check 값 수정시에도 이 API를 동일하게 사용하면 됨.
 
 `http://localhost:4000/schedules_commons/schedules_dates/{schedule_common_id}/check`
 
@@ -555,10 +555,12 @@ schedule_common id: id
 clickdate: '사용자가 클릭한 날짜'
 uesr_id
 ```
-📤 Response
+📤 Response   
+조건문으로 현check값의 반대값으로 변경시켜주면 됨.   
+`check? false:true`   
 - 200: OK
 ```
-check :  True
+check :  {상태 변경된 check bool값}
 ```
 - 500: Internal Server Error
 ```
