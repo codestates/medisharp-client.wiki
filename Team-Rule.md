@@ -7,14 +7,9 @@
     > #1/:art:/issue practice/이슈 작성 연습  
     >   
     > job 1 - 이슈 작성 완료  
- 
-#### 2️⃣　Branch Rule(기존 작성)
-1. Branch name : sprint-number/issue-이슈번호
-ex) sprint-1/issue-1
-      - 참고1: https://velog.io/@jinuku/Git-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C
-      - 참고2: https://hyeran-story.tistory.com/99
 
-#### 2️⃣　Branch Making Rule(참고자료 반영안)
+
+#### 2️⃣　Branch Making Rule
 1. Feature : **feature/#issue number/issue title**　 ➡️　하위에는 픽스 브랜치만 생성 가능
 2. Fix : **fix/#issue number/내용**　 ➡️　버그 수정 후 해당 상위 브랜치에 병합
 3. Release : **release/내용**　 ➡️　하위에는 픽스 브랜치만 생성 가능   
