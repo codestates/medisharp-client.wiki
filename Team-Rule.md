@@ -12,14 +12,14 @@
 #### 2️⃣　Branch Making Rule
 1. Feature : **feature/#issue number/issue title**　 ➡️　하위에는 픽스 브랜치만 생성 가능
 2. Fix : **fix/#issue number/내용**　 ➡️　버그 수정 후 해당 상위 브랜치에 병합
-3. Release : **release/내용**　 ➡️　하위에는 픽스 브랜치만 생성 가능   
+3. Deploy : **deploy/내용**　 ➡️　하위에는 픽스 브랜치만 생성 가능   
 4. Sample_branch making
 
     > feature/#1/issue practice  
     >   
     > fix/#1/babel 에러 수정
     >   
-    > release/연습용 이슈 배포
+    > deploy/연습용 이슈 배포
 
  
 #### 3️⃣　PR Form & Rule
