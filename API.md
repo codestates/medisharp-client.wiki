@@ -327,8 +327,8 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 1. 클라에서 오늘 날짜를 보내줌   
 2. 서버에서는 오늘 날짜에서 year,month 정보 + userid /    
-    schedules_date DB 탐색해서 {[date : 01 ,time , check : T],[date : 02, time : 14:00 , check:F],   
-                   [date:02 , time: 10:00 , check:T]] ....}   
+    schedules_date DB 탐색해서 {[{date : 01 ,time , check : T},{date : 02, time : 14:00 , check:F},   
+                   {date:02 , time: 10:00 , check:T},....]}   
 3. 서버에서 date /time sorting해서 드리기  
  
 ***
