@@ -312,6 +312,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 `http://localhost:4000/schedules-dates/check/month`   
 
 📥 Request
+Request headers에 'Authorization': token화된 user의 id
 ```
 today: YYYY-MM
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
@@ -361,6 +362,13 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
     ]
 }
 
+```
+- 401: Unauthorized
+```
+{
+        "status": "fail",
+        "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
