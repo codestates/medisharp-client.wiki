@@ -106,7 +106,7 @@ login : 'basic'
 ### `GET` Go Social Login Page
 > client에서 href로 링크 이동하게 되면, get method로 소셜 로그인 실행
 
-`http://localhost:4000/auth/kakao`
+`http://localhost:5000/auth/kakao`
 
 📥 Request
 ```
@@ -131,26 +131,36 @@ const kakaoAuthUrl =
 ### `GET` Social Login / Redirect Page
 > 유저가 소셜에 request token 요청하며 redirect page로 이동되며, 서버가 소셜에 token을 기반으로 인증을 요청하는 client화됨.
 
-`http://localhost:4000/auth/kakao/callback`
+`http://localhost:5000/auth/kakao/callback`
 
 📥 Request
 ```
-try {
- axios.post => access token 받아옴
-   try {
-    axios.get => access token으로 소셜에서 유저 데이터 받아옴
-   } catch 
-}catch
+code = request.args.get("code")
+//request_token 받기
+
+requests.get 
+("https://kauth.kakao.com/oauth/token?grant_type=authorization_code&client_id={client_id}&redirect_uri={redirect_uri}&code={code}")
+//해당 과정으로 access_token 받음
+
+profile_request = requests.get(
+                    "https://kapi.kakao.com/v2/user/me", headers={"Authorization" : f"Bearer {access_token}"},
+                )
+//카카오에 유저의 정보 받아오기
 
 ```
 📤 Response
-- 200:OK
+- 200:OK (회원가입 진행)
 ```
-full_name : ,
-email : ,
-password : ,
-login : 'social'
+'status': 'success',
+'message': '회원가입 되었습니다.',
+'Authorization': token
 
+```
+- 201:OK (기존 가입 고객 로그인 진행)
+```
+'status': 'already signin',
+'message': '이미 가입된 회원입니다.',
+'Authorization': token
 ```
 - 500: Internal Server Error
 ```
