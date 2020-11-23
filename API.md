@@ -319,17 +319,62 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 📤 Response
 - 200: OK
 ```
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "results": [
+        {
+            "date": 1,
+            "time": "11:25",
+            "check": true
+        },
+        {
+            "date": 14,
+            "time": "23:39",
+            "check": false
+        },
+        {
+            "date": 22,
+            "time": "01:25",
+            "check": true
+        },
+        {
+            "date": 22,
+            "time": "12:39",
+            "check": true
+        },
+        {
+            "date": 23,
+            "time": "01:39",
+            "check": true
+        },
+        {
+            "date": 25,
+            "time": "01:39",
+            "check": true
+        },
+        {
+            "date": 25,
+            "time": "10:14",
+            "check": false
+        }
+    ]
+}
 
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 1. 클라에서 오늘 날짜를 보내줌   
-2. 서버에서는 오늘 날짜에서 year,month 정보 + userid /    
-    schedules_date DB 탐색해서 {[{date : 01 ,time , check : T},{date : 02, time : 14:00 , check:F},   
+2. 서버에서는 오늘 날짜에서 YY-MM + user_id(session) /    
+    schedules_date DB 탐색해서 {[{date : int ,time: str , check : bool},{date : 02, time : 14:00 , check:F},   
                    {date:02 , time: 10:00 , check:T},....]}   
-3. 서버에서 date /time sorting해서 드리기  
+3. 서버에서 date오름차순 정렬 후 time 오름차순 정렬  
+4. 정렬된 최종 데이터 응답
  
 ***
 ## 알람 등록 관련된 API
