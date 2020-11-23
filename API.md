@@ -313,7 +313,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 
 📥 Request
 ```
-today: 오늘 날짜
+today: YYYY-MM
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
