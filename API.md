@@ -256,7 +256,7 @@ mobile : mobile
 > main_status page에 들어가자마자 GET 요청을 보내어 <관리 메세지(ex. 어제는 총 6알 중 6알을 복용하셨군요)>를    
 계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.    
 
-`http://localhost:4000/schedules-dates/check?during=today`   
+`http://localhost:4000/schedules-dates/check/today`   
 
 📥 Request
 ```
@@ -287,7 +287,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 > 달력 기준으로 유저의 복용 현황 보여주기   
 > 메인 페이지에서 오늘의 알람 리스트 보여주기 / 캘린더 페이지에서 클릭한 날짜 알람리스트 보여주기
 
-`http://localhost:4000/schedules-dates/schedules-commons/alarm?during=today`   
+`http://localhost:4000/schedules-dates/schedules-commons/alarm/today`   
 
 📥 Request   
 ```
@@ -309,7 +309,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ### `GET` Get Monthly Checked   
 > calendar page에 들어가자마자 GET 요청을 보내어 복용현황을 보내주어 달력에 색으로 표시해주기 위해 해당 월에 등록된 모든 알람의    check(bool) 값 데이터를 응답해주는 API이다.(default는 당월)   
 
-`http://localhost:4000/schedules-dates/check?during=month`   
+`http://localhost:4000/schedules-dates/check/month`   
 
 📥 Request
 ```
