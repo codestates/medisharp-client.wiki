@@ -397,25 +397,57 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ***
 ## 알람 등록 관련된 API
 ### `POST` Post Medicine
-> 알람등록 시에, 약 정보 등록
+> 알람등록 시에, 여러 개의 약 정보가 배열형태로 주어졌을 때 각 약 정보를 DB에 등록
 
 `http://localhost:4000/medicines`
 
 📥 Request
+usersid : 세션으로 인증받은 usersid 와 함께 
 ```
-medicine : 클라가 가지고있던 약정보
-usersid : 세션으로 인증받은 usersid
+{
+  "medicine": [
+    {"name": "타이레놀", 
+      "title": "머리 아플 때 먹어",
+      "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
+      "effect": "두통",
+      "capacity": "성인2알",
+      "validity": "개봉 후 2년",
+      "camera": false
+    }, 
+    {"name": "이가탄", 
+      "title": "이 아플 때 먹어",
+      "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image2.jpg",
+      "effect": "치통",
+      "capacity": "성인1알",
+      "validity": "개봉 후 2년",
+      "camera": true
+    }
+  ]
+}
+
 ```
 📤 Response
 - 200: OK
 ```
-medicine id : id
+{
+    'status': 'OK',
+    'message': 'Successfully get monthly checked.',
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
-
 ***
 ### `POST` Post Schedules Common
 > 일정정보(통합) 등록하기
