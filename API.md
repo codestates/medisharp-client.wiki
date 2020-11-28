@@ -301,18 +301,60 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 
 📥 Request   
 ```
-date: (default 오늘날짜) / 이벤트 실행 시에, 날짜가 클릭한 날짜로 바뀌고 해당 API 실행
+date: YYYY-MM-DD (default 오늘날짜) / 이벤트 실행 시에, 날짜가 클릭한 날짜로 바뀌고 해당 API 실행
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response   
 - 200: OK   
 ```
-{[check, time, {title, cycle, memo}],[check, time, {title, cycle, memo}],...} 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "results": [
+        {
+            "check": true,
+            "time": "01:15",
+            "title": "비염약",
+            "cycle": 2,
+            "memo": "환절기만 되면.."
+        },
+        {
+            "check": true,
+            "time": "01:33",
+            "title": "밀키천식약",
+            "cycle": 4,
+            "memo": "비싸.."
+        },
+        {
+            "check": true,
+            "time": "12:33",
+            "title": "비염약",
+            "cycle": 2,
+            "memo": "환절기만 되면.."
+        },
+        {
+            "check": true,
+            "time": "23:25",
+            "title": "밀키천식약",
+            "cycle": 4,
+            "memo": "비싸.."
+        }
+    ]
+}
 ```
-
-- 500: Internal Server Error   
+- 401: Unauthorized
 ```
-'err'
+{
+        "status": "fail",
+        "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 ***
