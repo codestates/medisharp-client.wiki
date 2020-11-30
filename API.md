@@ -276,7 +276,19 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 📤 Response   
 - 200: OK   
 ```
-일주일치 {[check, check, check, check,...]}
+일주일치 
+{
+    "status": "OK",
+    "message": "Successfully get today checked.",
+    "results": [
+        {
+            "check": true
+        },
+        {
+            "check": true
+        }
+    ]
+}
 ```
 - 401: Unauthorized   
 ```
