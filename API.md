@@ -504,15 +504,47 @@ startdate
 enddate
 cycle
 time(schedules_date DB에 전달)
+
+ex) 
+{
+  "schedules_common": 
+    {"title": "처방받은 관절약", 
+      "memo": "자기 전에 꼭 먹어",
+      "startdate": 1,
+      "enddate": 8,
+      "cycle": 2,
+      "time": "23:30:00"
+    }
+}
 ```
 📤 Response
 - 200: OK
 ```
 schedules_common id : id
+time(schedules_date DB에 전달)
+ex) 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "results": {
+        "new_schedules_common_id": 10,
+        "time": "23:30:00"
+    }
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 
