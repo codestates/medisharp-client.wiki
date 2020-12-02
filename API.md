@@ -838,4 +838,48 @@ name: 약 이름
 ```
 'err'
 ```
+***
+### `PATCH` Post Medicine
+> 직접등록한 약에 대한 정보 수정하기
+
+`http://localhost:4000/medicines`
+
+📥 Request
+usersid : 세션으로 인증받은 usersid 와 함께 
+```
+{
+  "medicine": [
+    {"name": "타이레놀", 
+      "title": "머리 아플 때 먹어",
+      "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
+      "effect": "두통",
+      "capacity": "성인2알",
+      "validity": "개봉 후 2년",
+      "camera": false
+    }
+  ]
+}
+
+```
+📤 Response
+- 200: OK
+```
+{
+    'status': 'OK',
+    'message': 'Successfully get monthly checked.',
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 
