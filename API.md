@@ -491,6 +491,8 @@ usersid : 세션으로 인증받은 usersid 와 함께
 {
     'status': 'OK',
     'message': 'Successfully get monthly checked.',
+    'new_medicine_id' : medicine_id
+
 }
 ```
 - 401: Unauthorized
@@ -520,6 +522,7 @@ memo
 startdate
 enddate
 cycle
+medicine_id(schedules_date DB에 전달)
 time(schedules_date DB에 전달)
 
 ex) 
@@ -538,6 +541,7 @@ ex)
 - 200: OK
 ```
 schedules_common id : id
+new_medicine_id : medicine_id
 time(schedules_date DB에 전달)
 ex) 
 {
@@ -545,6 +549,7 @@ ex)
     "message": "Successfully get monthly checked.",
     "results": {
         "new_schedules_common_id": 10,
+        "new_medicine_id" : medicine_id
         "time": "23:30:00"
     }
 }
@@ -573,6 +578,7 @@ ex)
 
 📥 Request
 ```
+medicine_id
 schedules_common_id
 startdate
 enddate
@@ -585,6 +591,8 @@ time
 📤 Response
 - 200: OK
 ```
+medicine_id
+schedules_common_id
 ```
 - 500: Internal Server Error
 ```
