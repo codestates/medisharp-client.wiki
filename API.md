@@ -603,7 +603,7 @@ schedules_common_id
 ### `POST` Post Schedules_common_medicine
 > 위의 과정에서 전달된 id 값을 바탕으로 N:N 테이블에 id 값 저장
 
-`http://localhost:4000/schedules-medicines`
+`http://localhost:4000/medicines/schedules-medicines`
 
 📥 Request
 ```
