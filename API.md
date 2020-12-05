@@ -446,6 +446,15 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
  
 ***
 ## 알람 등록 관련된 API
+client에서는 전반적으로 
+```
+axios(post, Post Medicine api) 
+.then( axios(post, post Post Schedules Common api)
+  .then( axios(post, Post Schedules Date api)    
+    .then( axios(post, Post Schedules_common_medicine api)
+```
+이렇게 적절한 id와 데이터값을 함께 전달하면서 API를 연속으로 호출해야합니다. 
+
 ### `POST` Post Medicine
 > 알람등록 시에, 여러 개의 약 정보가 배열형태로 주어졌을 때 각 약 정보를 DB에 등록
 
