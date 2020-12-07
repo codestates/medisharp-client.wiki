@@ -386,22 +386,22 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
     "message": "Successfully get monthly checked.",
     "results": [
         {
-            "alarmdate": "2020-11-01",
+            "alarmdate": "01", 
             "time": "08:30",
             "check": true
         },
         {
-            "alarmdate": "2020-11-03",
+            "alarmdate": "03",
             "time": "08:30",
             "check": true
         },
         {
-            "alarmdate": "2020-11-05",
+            "alarmdate": "05",
             "time": "08:30",
             "check": false
         },
         {
-            "alarmdate": "2020-11-07",
+            "alarmdate": "07",
             "time": "08:30",
             "check": false
         }
