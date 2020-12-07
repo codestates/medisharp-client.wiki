@@ -572,23 +572,40 @@ ex)
 ```
 medicine_id
 schedules_common_id
-startdate
-enddate
-cycle
 time
 ```
-->위의 데이터로 계산해서    
-각 날짜 : time : check 이 데이터들을 등록
+flow1 - schedules_common_id 를 가지고 schedules_common 테이블에서 startdate, enddate, cycle을 가져옴
+flow2 - 주기계산(Date로 형변환 -> 주기 계산 -> schedules_date 테이블에 insert
+flow3 - medicine_id와 schedules_common_id를 응답
 
 📤 Response
 - 200: OK
 ```
 medicine_id
 schedules_common_id
+ex) 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "results": {
+        "medicine_id": [1, 2, 3],
+        "schedules_common_id": 7
+    }
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 ***
