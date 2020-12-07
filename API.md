@@ -517,7 +517,6 @@ memo
 startdate
 enddate
 cycle
-medicine_id(schedules_date DB에 전달)
 time(schedules_date DB에 전달)
 
 ex) 
@@ -536,7 +535,6 @@ ex)
 - 200: OK
 ```
 schedules_common id : id
-new_medicine_id : medicine_id
 time(schedules_date DB에 전달)
 ex) 
 {
@@ -544,7 +542,6 @@ ex)
     "message": "Successfully get monthly checked.",
     "results": {
         "new_schedules_common_id": 10,
-        "new_medicine_id" : medicine_id
         "time": "23:30:00"
     }
 }
