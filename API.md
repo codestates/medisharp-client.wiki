@@ -477,7 +477,7 @@ usersid : 세션으로 인증받은 usersid 와 함께
 {
     'status': 'OK',
     'message': 'Successfully get monthly checked.',
-    'new_medicine_id' : medicine_id
+    'medicine_id' : medicine_id
 
 }
 ```
