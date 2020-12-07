@@ -477,8 +477,17 @@ usersid : 세션으로 인증받은 usersid 와 함께
 {
     'status': 'OK',
     'message': 'Successfully get monthly checked.',
-    'medicine_id' : medicine_id
+    'medicine_id' : [medicine_id1, medicine_id2, ...] (medicines 테이블에 insert된 data들의 id)
 
+}
+ex) 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "medicine_id": [
+        30,
+        31
+    ]
 }
 ```
 - 401: Unauthorized
