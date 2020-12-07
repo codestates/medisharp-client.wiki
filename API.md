@@ -524,8 +524,8 @@ ex)
   "schedules_common": 
     {"title": "처방받은 관절약", 
       "memo": "자기 전에 꼭 먹어",
-      "startdate": 1,
-      "enddate": 8,
+      "startdate": "2020-12-01",
+      "enddate": "2020-12-15",
       "cycle": 2,
       "time": "23:30:00"
     }
