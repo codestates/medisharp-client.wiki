@@ -374,7 +374,8 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 📥 Request
 Request headers에 'Authorization': token화된 user의 id
 ```
-month: YYYY-MM
+start_day = 'YYYY-MM(보고싶은 달)-DD'
+end_day = 'YYYY-MM(보고싶은 달의 다음 달)-DD'
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
@@ -385,38 +386,23 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
     "message": "Successfully get monthly checked.",
     "results": [
         {
-            "date": 1,
-            "time": "11:25",
+            "alarmdate": "2020-11-01",
+            "time": "08:30",
             "check": true
         },
         {
-            "date": 14,
-            "time": "23:39",
+            "alarmdate": "2020-11-03",
+            "time": "08:30",
+            "check": true
+        },
+        {
+            "alarmdate": "2020-11-05",
+            "time": "08:30",
             "check": false
         },
         {
-            "date": 22,
-            "time": "01:25",
-            "check": true
-        },
-        {
-            "date": 22,
-            "time": "12:39",
-            "check": true
-        },
-        {
-            "date": 23,
-            "time": "01:39",
-            "check": true
-        },
-        {
-            "date": 25,
-            "time": "01:39",
-            "check": true
-        },
-        {
-            "date": 25,
-            "time": "10:14",
+            "alarmdate": "2020-11-07",
+            "time": "08:30",
             "check": false
         }
     ]
