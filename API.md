@@ -619,14 +619,37 @@ ex)
 schedules_common_id : schedules_common_id
 medicine_id : medicine_id
 
+ex)
+{
+  "schedules_common_medicines":
+  {
+    "schedules_common_id": 1,
+    "medicine_id": [1, 2, 3]
+  }
+}
+
 ```
 📤 Response
 - 200: OK
+``` 
+{
+    "status": 'OK',
+    "message": 'Successfully post schedules_common_id, medicines_id in schedules_medicines table.',
+}
 ```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 ###클릭한 날짜의 수정 페이지 구현하기
