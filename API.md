@@ -909,3 +909,44 @@ usersid : 세션으로 인증받은 usersid 와 함께
     "message": "Some Internal Server Error occurred."
 }
 
+***
+### `POST` Upload Medicine to S3
+> 알람등록 전에, 약 이미지를 S3에 업로드 한 후, 링크를 응답받는다
+
+`http://localhost:4000/medicines/upload`
+
+📥 Request
+```
+headers: {
+          'content-type': 'multipart/form-data',
+        },
+form_data.append('image', {
+      name: '약이름',
+      type: 'image/jpeg',
+      uri: this.state.photo,
+    });
+```
+📤 Response
+- 200: OK
+```
+{
+    'status': 'OK',
+    'message': 'Successfully upload to S3',
+    'img_s3_link' : 'S3에 저장된 이미지 링크주소'
+
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
