@@ -708,17 +708,16 @@ time
 ### `GET` Get Clicked Day Medicine
 > 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 기등록된 약 정보
 
-`http://localhost:4000/schedules-medicines/{schedules_common_id}/medicines`
+`http://localhost:4000/medicines/schedules-medicines?schedules_common_id`
 
 📥 Request
 ```
 schedules_common_id : id
-users_id : 인증방식으로 세션 유지되는 users_id 인증값
+
 ```
 📤 Response
 - 200: OK
-schedules_medicines table의 medicine_id 값을 기준으로   
-medicine DB를 include해서    
+  
 ```
 medicine name 
 ```
