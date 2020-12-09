@@ -820,7 +820,7 @@ all {약이름 , 카메라 인식여부 값}
 > 클라이언트에서 {약이름 , 카메라 인식여부 값} 해당 데이터를 가지고 있다가,   
 서버로 보내줄 약의 카메라 인식여부가 True인경우 해당 API
 
-`http://localhost:4000/medicines/name/camera?true`
+`http://localhost:4000/medicines/name`
 
 📥 Request
 ```
@@ -846,7 +846,7 @@ all {약정보}
 > 클라이언트에서 {약이름 , 카메라 인식여부 값} 해당 데이터를 가지고 있다가,   
 서버로 보내줄 약의 카메라 인식여부가 False인 경우 해당 API
 
-`http://localhost:4000/medicines/name/camera?false`
+`http://localhost:4000/medicines/name`
 
 📥 Request
 ```
