@@ -652,6 +652,49 @@ ex)
 }
 ```
 
+***
+### `POST` Post Users_medicine
+> 위의 과정에서 전달된 id 값을 바탕으로 N:N 테이블에 id 값 저장
+
+`http://localhost:4000/medicines/users-medicines`
+
+📥 Request
+```
+user_id : 토큰으로 인증된 연재 유저정보
+medicine_id : medicine_id
+
+ex)
+{
+  "medicines":
+  {
+    "medicine_id": [1, 2, 3]
+  }
+}
+
+```
+📤 Response
+- 200: OK
+``` 
+{
+    "status": 'OK',
+    "message": 'Successfully post schedules_common_id, medicines_id in schedules_medicines table.',
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
+
 ###클릭한 날짜의 수정 페이지 구현하기
 
 ***
