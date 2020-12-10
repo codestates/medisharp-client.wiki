@@ -930,6 +930,7 @@ usersid : 세션으로 인증받은 usersid 와 함께
     "status": "Internal Server Error",
     "message": "Some Internal Server Error occurred."
 }
+```
 
 ***
 ### `POST` Upload Medicine to S3
