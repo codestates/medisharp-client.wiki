@@ -1058,3 +1058,60 @@ form_data.append('image', {
     "message": "Some Internal Server Error occurred."
 }
 ```
+
+***
+### `PATCH` Edit Schedules Common
+> 일정정보(통합) 수정하기
+
+`http://localhost:4000/schedules-commons`
+
+📥 Request
+```
+schedules_common_id
+title
+memo
+startdate
+enddate
+cycle
+time(schedules_date DB에 전달)
+
+ex) 
+{
+  "schedules_common": 
+    { "schedules_common_id" : 1,
+      "title": "처방받은 관절약", 
+      "memo": "자기 전에 꼭 먹어",
+      "startdate": "2020-12-01",
+      "enddate": "2020-12-15",
+      "cycle": 2,
+      "time": "23:30:00"
+    }
+}
+```
+📤 Response
+- 200: OK
+```
+time(schedules_date DB에 전달)
+ex) 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+    "results": {
+        "time": "23:30:00"
+    }
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
