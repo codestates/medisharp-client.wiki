@@ -1016,3 +1016,45 @@ form_data.append('image', {
     "message": "Some Internal Server Error occurred."
 }
 ```
+***
+### `POST` Predict Medicine Name
+> 사용자가 촬영한 후 최종 선택(체크 버튼)을 누른 이미지가 서버로 전송되고, 해당 이미지를 cnn모델을 통해 약 이름을 예측하여 이를 응답한다. 
+
+`http://localhost:4000/medicines/image`
+
+📥 Request
+```
+fileName = this.state.photo.split('Camera')[1] //촬영한 사진의 URI 파싱부분
+headers: {
+          'Authorization': token
+          'content-type': 'multipart/form-data',
+        },
+form_data.append('image', {
+      name: fileName,
+      type: 'image/jpeg',
+      uri: this.state.photo,
+    });
+```
+📤 Response
+- 200: OK
+```
+{
+    'status': 'OK',
+    'message': 'Successfully predict image class',
+    'prediction' : 예측한 약 이름
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
