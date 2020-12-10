@@ -984,6 +984,7 @@ usersid : 세션으로 인증받은 usersid 와 함께
 📥 Request
 ```
 headers: {
+          'Authorization': token
           'content-type': 'multipart/form-data',
         },
 form_data.append('image', {
