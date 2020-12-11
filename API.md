@@ -1116,3 +1116,43 @@ ex)
     "message": "Some Internal Server Error occurred."
 }
 ```
+
+***
+### `PATCH` Edit Schedules Date
+> 일정정보(통합)기반으로 날짜/주기 계산해서 각 일자별 일정 수정하기
+
+`http://localhost:4000/schedules-commons/schedules-dates`
+
+📥 Request
+```
+schedules_common_id
+time
+```
+flow1 - schedules_common_id 를 가지고 schedules_common 테이블에서 startdate, enddate, cycle을 가져옴  
+flow2 - 주기계산(Date로 형변환 -> 주기 계산 -> schedules_date 테이블에 insert  
+flow3 - medicine_id와 schedules_common_id를 응답  
+
+📤 Response
+- 200: OK
+```
+schedules_common_id
+ex) 
+{
+    "status": "OK",
+    "message": "Successfully get monthly checked.",
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
