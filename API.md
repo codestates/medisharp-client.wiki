@@ -1126,6 +1126,7 @@ ex)
 📥 Request
 ```
 schedules_common_id
+cycle
 time
 ```
 flow1 - schedules_common_id 를 가지고 schedules_common 테이블에서 startdate, enddate, cycle을 가져옴  
