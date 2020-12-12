@@ -811,6 +811,16 @@ schedule_common id: id
 schedule_common id: id
 clickdate: '사용자가 클릭한 날짜'
 uesr_id
+
+ex)
+{
+  "schedules_common": 
+    {"schedules_common_id": 1, 
+      "clickdate": '2020-12-12',
+    }
+}
+의 형태로 보내준다고 생각하고 구현
+
 ```
 📤 Response
 - 200: OK
@@ -826,8 +836,6 @@ uesr_id
 > 약 복용 여부 체크 박스 상태 변경을 위한 API. 해당 날짜/시간의 알람 check을 true->false or false->true로 상태변경 해주면 됨. 
 > push를 통한 check 값 수정시에도 이 API를 동일하게 사용하면 됨.
 
-`http://localhost:4000/schedules_commons/schedules_dates/check`
-=> 이 API는 schedules_dates 테이블에만 관련된 API이므로 이렇게 변경하고자함.
 `http://localhost:4000/schedules_dates/check
 
 📥 Request
@@ -841,11 +849,27 @@ uesr_id
 `check? false:true`   
 - 200: OK
 ```
-check :  {상태 변경된 check bool값}
+{
+    "status": "OK",
+    "message": "Successfully Convert check False to True or True to False.",
+    "results": {
+        "check": true[상태 변경된 check bool값]
+    }
+} 
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
 ```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 
