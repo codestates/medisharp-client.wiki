@@ -320,36 +320,22 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
     "message": "Successfully get monthly checked.",
     "results": [
         {
-            "check": true,
-            "time": "01:15",
-            "title": "비염약",
-            "cycle": 2,
-            "memo": "환절기만 되면..",
+            "title": "비타민",
+            "cycle": 1,
+            "memo": "아침마다",
             "schedules_date_id": 10,
             "schedules_common_id": 2,
+            "time": "22:00",
+            "check": false
         },
         {
-            "check": true,
-            "time": "01:33",
-            "title": "밀키천식약",
-            "cycle": 4,
-            "memo": "비싸..",
-            "schedules_date_id": 10,
-            "schedules_common_id": 2,
-        },
-        {
-            "check": true,
-            "time": "12:33",
-            "title": "비염약",
+            "title": "처방받은 관절약",
             "cycle": 2,
-            "memo": "환절기만 되면.."
-        },
-        {
-            "check": true,
-            "time": "23:25",
-            "title": "밀키천식약",
-            "cycle": 4,
-            "memo": "비싸.."
+            "memo": "자기 전에 꼭 먹어",
+            "schedules_date_id": 33,
+            "schedules_common_id": 5,
+            "time": "23:30",
+            "check": false
         }
     ]
 }
