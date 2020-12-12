@@ -305,7 +305,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 > 달력 기준으로 유저의 복용 현황 보여주기   
 > 메인 페이지에서 오늘의 알람 리스트 보여주기 / 캘린더 페이지에서 클릭한 날짜 알람리스트 보여주기
 
-`http://localhost:5000/schedules-dates/schedules-commons/alarm/today`   
+`http://localhost:5000/schedules-dates/schedules-commons/alarm?date`   
 
 📥 Request   
 ```
@@ -324,14 +324,18 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
             "time": "01:15",
             "title": "비염약",
             "cycle": 2,
-            "memo": "환절기만 되면.."
+            "memo": "환절기만 되면..",
+            "schedules_date_id": 10,
+            "schedules_common_id": 2,
         },
         {
             "check": true,
             "time": "01:33",
             "title": "밀키천식약",
             "cycle": 4,
-            "memo": "비싸.."
+            "memo": "비싸..",
+            "schedules_date_id": 10,
+            "schedules_common_id": 2,
         },
         {
             "check": true,
@@ -702,11 +706,18 @@ ex)
 > 특정한 날짜의 일정을 클릭했을 경우, 해당일정 정보값 받아오기   
 > push check 페이지에서 schedule_common id 서치하는 통신에서 재사용
 
-`http://localhost:4000/schedules-commons`
+`http://localhost:5000/schedules-commons`
 
 📥 Request
 ```
-title: title
+title
+schedules_date_id
+schedules_common_id
+check
+time
+title
+cycle
+memo
 
 ```
 📤 Response
@@ -751,7 +762,7 @@ time
 ### `GET` Get Clicked Day Medicine
 > 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 기등록된 약 정보
 
-`http://localhost:4000/medicines/schedules-medicines?schedules_common_id`
+`http://localhost:5000/medicines?schedules_common_id`
 
 📥 Request
 ```
