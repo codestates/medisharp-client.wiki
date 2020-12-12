@@ -708,19 +708,13 @@ memo
 ```
 "results": [
         {
-            "schedules_common_id": "2",
+            "schedules_common_id": "5",
             "title": "소화제",
-            "startdate": "2020-12-29",
-            "enddate": "2021-01-04",
-            "cycle": [
-                "cycle"
-            ],
-            "memo": [
-                "memo"
-            ],
-            "time": [
-                "time"
-            ],
+            "startdate": "2020-12-01",
+            "enddate": "2020-12-20",
+            "cycle": "1",
+            "memo": "아침마다",
+            "time": "22:00",
             "check": "false"
         }
     ]
