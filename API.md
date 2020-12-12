@@ -812,7 +812,7 @@ uesr_id
 > 약 복용 여부 체크 박스 상태 변경을 위한 API. 해당 날짜/시간의 알람 check을 true->false or false->true로 상태변경 해주면 됨. 
 > push를 통한 check 값 수정시에도 이 API를 동일하게 사용하면 됨.
 
-`http://localhost:4000/schedules_dates/check
+`http://localhost:4000/schedules_dates/check`
 
 📥 Request
 ```
