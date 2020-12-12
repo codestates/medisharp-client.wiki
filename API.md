@@ -811,16 +811,6 @@ schedule_common id: id
 schedule_common id: id
 clickdate: '사용자가 클릭한 날짜'
 uesr_id
-
-ex)
-{
-  "schedules_common": 
-    {"schedules_common_id": 1, 
-      "clickdate": '2020-12-12',
-    }
-}
-의 형태로 보내준다고 생각하고 구현
-
 ```
 📤 Response
 - 200: OK
@@ -843,6 +833,13 @@ ex)
 schedule_common id: id
 clickdate: '사용자가 클릭한 날짜'
 uesr_id
+ex) 
+{
+  "schedules_common": 
+    {"schedules_common_id": 1, 
+      "clickdate": '2020-12-12',
+    }
+}
 ```
 📤 Response   
 조건문으로 현check값의 반대값으로 변경시켜주면 됨.   
