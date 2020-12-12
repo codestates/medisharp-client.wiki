@@ -827,6 +827,9 @@ uesr_id
 > push를 통한 check 값 수정시에도 이 API를 동일하게 사용하면 됨.
 
 `http://localhost:4000/schedules_commons/schedules_dates/check`
+=> 이 API는 schedules_dates 테이블에만 관련된 API이므로 이렇게 변경하고자함.
+`http://localhost:4000/schedules_dates/check
+
 📥 Request
 ```
 schedule_common id: id
