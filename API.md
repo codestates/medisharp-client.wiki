@@ -323,7 +323,6 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
             "title": "비타민",
             "cycle": 1,
             "memo": "아침마다",
-            "schedules_date_id": 10,
             "schedules_common_id": 2,
             "time": "22:00",
             "check": false
@@ -332,7 +331,6 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
             "title": "처방받은 관절약",
             "cycle": 2,
             "memo": "자기 전에 꼭 먹어",
-            "schedules_date_id": 33,
             "schedules_common_id": 5,
             "time": "23:30",
             "check": false
@@ -697,7 +695,6 @@ ex)
 📥 Request
 ```
 title
-schedules_date_id
 schedules_common_id
 check
 time
@@ -709,35 +706,24 @@ memo
 📤 Response
 - 200: OK
 ```
-id: schedule_common id
-startdate: startdate
-enddate: enddate
-cycle : cycle
-memo : memo
-
-```
-- 500: Internal Server Error
-```
-'err'
-```
-
-***
-### `GET` Get Clicked Day Checked/Time
-> 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 check값과 time값
-
-`http://localhost:4000/schedules-dates/{schedules_common_id}`
-
-📥 Request
-```
-schedules_common_id : id
-date : 클릭한 날짜
-users_id : 인증방식으로 세션 유지되는 users_id 인증값
-```
-📤 Response
-- 200: OK
-```
-check
-time
+"results": [
+        {
+            "schedules_common_id": "2",
+            "title": "소화제",
+            "startdate": "2020-12-29",
+            "enddate": "2021-01-04",
+            "cycle": [
+                "cycle"
+            ],
+            "memo": [
+                "memo"
+            ],
+            "time": [
+                "time"
+            ],
+            "check": "false"
+        }
+    ]
 ```
 - 500: Internal Server Error
 ```
@@ -1194,4 +1180,30 @@ ex)
     "status": "Internal Server Error",
     "message": "Some Internal Server Error occurred."
 }
+```
+
+***
+제외한 API들 우선 하단에 정리해둘게요! 나중에 필요할지도 모르니
+
+***
+### `GET` Get Clicked Day Checked/Time
+> 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 check값과 time값
+
+`http://localhost:4000/schedules-dates/{schedules_common_id}`
+
+📥 Request
+```
+schedules_common_id : id
+date : 클릭한 날짜
+users_id : 인증방식으로 세션 유지되는 users_id 인증값
+```
+📤 Response
+- 200: OK
+```
+check
+time
+```
+- 500: Internal Server Error
+```
+'err'
 ```
