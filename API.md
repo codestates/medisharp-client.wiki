@@ -874,6 +874,84 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
     "message": "Some Internal Server Error occurred."
 }
 ```
+*** 
+### `GET` Get My Medicine Info
+> 현재(2020/12/14)API 문서에 있는 Get My Medicine_camera_info와 Get My Medicine_write_info를 하나의 uri에서 코드분기를 통해 구현해 준 것입니다.
+> camera의 true/false에 따라 service 의 get_my_medicines_info 코드 분기가 이루어집니다.이 API를 사용하면 아래의 Get My Medicine_camera_info와 Get My Medicine_write_info API는 따로 구현하지 않아도 됩니다. 
+
+`http://localhost:4000/medicines/name`
+
+📥 Request
+```
+users_id: 인증방식으로 세션 유지되는 users_id 인증값
+camera : true or false
+name: 약 이름
+```
+📤 Response
+> camera가 false인 경우 image_dir, title, camera, validity, capacity, effect정보를 Medicines DB에서 가져옵니다. 
+- 200: OK
+```
+{
+    "status": "OK",
+    "message": "Successfully get my medicines.",
+    "results": [
+        {
+            "name": "오메가정",
+            "title": "혈액순환에 좋음!",
+            "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
+            "effect": "혈액순환",
+            "capacity": "매일 3알",
+            "validity": "개봉 후 1년",
+            "camera": false
+        }
+    ]
+}
+```
+> camera가 true인 경우 image_dir, title, camera값은 Medicines DB에서, 나머지 validity, capacity, effect정보는 openAPI를 통해 가져옵니다. 
+- 200: OK
+```
+{
+    "status": "OK",
+    "message": "Successfully get my medicines.",
+    "results": [
+        {
+            "title": "머리 아플 때 먹어",
+            "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image2.jpg",
+            "camera": true,
+            "name": "타이레놀정500밀리그람(아세트아미노펜)(수출명:TylenolExtraStrengthCaplets)",
+            "validity": "제조일로부터 36 개월",
+            "effect": [
+                "1. 주효능·효과",
+                "감기로 인한 발열 및 동통(통증), 두통, 신경통, 근육통, 월경통, 염좌통(삔 통증)",
+                "2. 다음 질환에도 사용할 수 있다.",
+                "치통, 관절통, 류마티양 동통(통증)"
+            ],
+            "capacity": [
+                "만 12세 이상 소아 및 성인:",
+                "1회 1~2정씩 1일 3-4회 (4-6시간 마다) 필요시 복용한다.",
+                "1일 최대 4그램 (8정)을 초과하여 복용하지 않는다.",
+                "이 약은 가능한 최단기간동안 최소 유효용량으로 복용한다."
+            ]
+        }
+    ]
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
+- 500: Internal Server Error
+```
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
+```
+
+
 
 ***
 ### `GET` Get My Medicine_camera_info
