@@ -565,8 +565,8 @@ ex)
 {
   "schedules_common":
     {
-      "medicines_id": [1],
-      "schedules_common_id": 2, 
+      "medicines_id": [1, 2, 3],
+      "schedules_common_id": 7, 
       "time": "20:30:00"
     }
 }
