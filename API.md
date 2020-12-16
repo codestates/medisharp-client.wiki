@@ -530,7 +530,10 @@ ex)
     "message": "Successfully get monthly checked.",
     "results": {
         "new_schedules_common_id": 10,
-        "time": "23:30:00"
+        "time": "23:30:00",
+        "startdate" : "2020-12-16",
+        "enddate" : "2020-12-30",
+        "cycle" : 3
     }
 }
 ```
@@ -567,7 +570,10 @@ ex)
     {
       "medicines_id": [1, 2, 3],
       "schedules_common_id": 7, 
-      "time": "20:30:00"
+      "time": "20:30:00",
+      "startdate" : "2020-12-16",
+      "enddate" : "2020-12-30",
+      "cycle" : 3
     }
 }
 ```
