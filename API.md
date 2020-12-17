@@ -763,41 +763,71 @@ medicine name
 ***
 ### `DELETE` Delete Whole Cycle of schedule_common Alarms
 > 해당 일정 전체 삭제하기
+1) schedule_common id 해당 데이터를 기준으로, schedules_date DB 삭제
+2) schedule_common id 해당 데이터를 기준으로, schedules_common DB 삭제
 
-`http://localhost:4000/schedules-commons/schedules_dates/{삭제하고 싶은 알람의 schedule_common id}/all`
+`http://localhost:4000/schedules-commons/schedules_dates`
 
 📥 Request
 ```
-schedule_common id: id
+schedules_common_id: id
 ```
 📤 Response
 - 200: OK   
-1) schedule_common id 해당 데이터를 기준으로, schedules_common DB 삭제하기
-2) schedule_common id 해당 데이터를 기준으로, schedules_date DB 삭제하기
-
+```
+{
+    "status": "OK",
+    "message": "Successfully delete all schedules common and date."
+}
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 ***
 ### `DELETE` Delete just Clicked Alarm
 > 클릭한 날짜/해당 일정만 삭제하기
 
-`http://localhost:4000/schedules-commons/schedules_dates/{삭제하고 싶은 알람의 schedule_common id}`
+`http://localhost:4000/schedules-commons/schedules_dates`
 
 📥 Request
 ```
-schedule_common id: id
-clickdate: '사용자가 클릭한 날짜'
+schedules_common_id: id
+date: '사용자가 클릭한 날짜'
 uesr_id
 ```
 📤 Response
 - 200: OK
-
+```
+{
+     'status': 'OK',
+     'message': 'Successfully delete clicked schedules date.',
+ }
+```
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 
 
