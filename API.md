@@ -892,14 +892,21 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
 - 200: OK
+약 이름이 중복된 경우가 있기때문에 약 id값도 함께 응답해줍니다.
 ```
 {
     "status": "OK",
     "message": "Successfully get my medicines.",
     "ressults": [
         {
-            "name": "잘자정",
+            "id": 1,
+            "name": "오메가정",
             "camera": false
+        },
+        {
+            "id": 2,
+            "name": "타이레놀정500밀리그람",
+            "camera": true
         }
     ]
 }
@@ -927,32 +934,32 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 
 📥 Request
 ```
-users_id: 인증방식으로 세션 유지되는 users_id 인증값
+id: 약 ID
 camera : true or false
 name: 약 이름
 ```
 📤 Response
 > camera가 false인 경우 image_dir, title, camera, validity, capacity, effect정보를 Medicines DB에서 가져옵니다. 
 - 200: OK
+camera는 이미 client가 알고있기때문에 따로 응답해주지 않습니다. 
 ```
 {
     "status": "OK",
     "message": "Successfully get my medicines.",
     "results": [
         {
-            "name": "오메가정",
             "title": "혈액순환에 좋음!",
             "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
             "effect": "혈액순환",
             "capacity": "매일 3알",
-            "validity": "개봉 후 1년",
-            "camera": false
+            "validity": "개봉 후 1년"
         }
     ]
 }
 ```
 > camera가 true인 경우 image_dir, title, camera값은 Medicines DB에서, 나머지 validity, capacity, effect정보는 openAPI를 통해 가져옵니다. 
 - 200: OK
+camera는 이미 client가 알고있기때문에 따로 응답해주지 않습니다. 
 ```
 {
     "status": "OK",
@@ -961,7 +968,6 @@ name: 약 이름
         {
             "title": "머리 아플 때 먹어",
             "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image2.jpg",
-            "camera": true,
             "name": "타이레놀정500밀리그람(아세트아미노펜)(수출명:TylenolExtraStrengthCaplets)",
             "validity": "제조일로부터 36 개월",
             "effect": [
