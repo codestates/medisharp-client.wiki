@@ -881,7 +881,7 @@ ex)
 
 
 ***
-### `GET` Get My Medicine
+### `GET` Get My Medicines
 > 내가 등록한 약 현황 보기
 
 `http://localhost:4000/medicines`
@@ -892,7 +892,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response
 - 200: OK
-약 이름이 중복된 경우가 있기때문에 약 id값도 함께 응답해줍니다.
+약 이름이 중복된 경우가 있기 때문에 약 id값도 함께 응답해줍니다.
 ```
 {
     "status": "OK",
@@ -901,12 +901,15 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
         {
             "id": 1,
             "name": "오메가정",
-            "camera": false
+            "camera": false,
+            "image_dir": 'https://medisharp.s3.ap-northeast-2.amazonaws.com//4444444-DCC1-451F-B331-458580722917.jpg_L'
+
         },
         {
             "id": 2,
             "name": "타이레놀정500밀리그람",
-            "camera": true
+            "camera": true,
+            "image_dir": 'https://medisharp.s3.ap-northeast-2.amazonaws.com//5555555-DCC1-451F-B331-458580722917.jpg_L'
         }
     ]
 }
