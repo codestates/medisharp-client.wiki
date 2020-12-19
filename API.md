@@ -1100,8 +1100,10 @@ ex)
 }
 ```
 ***
-### `PATCH` Post Medicine
+### `PATCH` Edit My Medicine
 > 직접등록한 약에 대한 정보 수정하기
+* 사진도 새로 등록 가능 즉 client에서의 flow는
+사진 찍고-> 예측단계를 거치지 않고 ->체크화면(해당 사진으로 수정하시겟습니까?) 했을때 S3 업로드 후(Upload Medicine API), 링크 받아오기 -> 수정페이지에서 나머지 수정하고 S3 업로드 주소 저장하기-> 수정완료 누르면 -> 그때 Edit My Medicine API 실행* 
 
 `http://localhost:4000/medicines`
 
@@ -1109,16 +1111,16 @@ ex)
 usersid : 세션으로 인증받은 usersid 와 함께 
 ```
 {
-  "medicine": [
-    {"name": "타이레놀", 
-      "title": "머리 아플 때 먹어",
-      "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
-      "effect": "두통",
-      "capacity": "성인2알",
-      "validity": "개봉 후 2년",
-      "camera": false
+    "medicine":
+    {
+        "id": 1,
+        "name": "2수정오메가정",
+        "title": null,
+        "image_dir": "https://edit.jpg",
+        "effect": "2수정효과",
+        "capacity": "수정복용",
+        "validity": "수정유효" 
     }
-  ]
 }
 
 ```
@@ -1126,8 +1128,9 @@ usersid : 세션으로 인증받은 usersid 와 함께
 - 200: OK
 ```
 {
-    'status': 'OK',
-    'message': 'Successfully get monthly checked.',
+    "status": "OK",
+    "message": "Successfully Edit My Medicines.",
+    "results": 수정된 약의 id
 }
 ```
 - 401: Unauthorized
