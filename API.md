@@ -1065,18 +1065,39 @@ all {약정보}
 
 📥 Request
 ```
-users_id: 인증방식으로 세션 유지되는 users_id 인증값
+id: 약 id
 name: 약 이름
+ex) 
+{
+    "medicine":
+    {
+        "name": "오메가정",
+        "id": 1
+    }
+}
 ```
 📤 Response
 - 200: OK
 ```
-해당 약 삭제
+{
+    "status": "OK",
+    "message": "Successfully delete this medicines."
+}
 ```
 
+- 401: Unauthorized
+```
+{
+     "status": "fail",
+     "message": "Provide a valid auth token.",
+}
+```
 - 500: Internal Server Error
 ```
-'err'
+{
+    "status": "Internal Server Error",
+    "message": "Some Internal Server Error occurred."
+}
 ```
 ***
 ### `PATCH` Post Medicine
