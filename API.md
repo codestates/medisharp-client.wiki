@@ -23,6 +23,30 @@ email: email
 'err'
 ```
 
+### `GET` Email Check    
+> 회원 가입시 중복 이메일 체크  
+
+`http://localhost:4000/users/email`    
+
+📥 Request    
+```   
+email
+```
+
+📤 Response   
+- 200:OK   
+```
+'중복된 메일이 없습니다. 해당 메일로 회원가입이 가능합니다'  
+```
+- 404   
+```
+"중복된 메일이 존재합니다."   
+```
+- 500: Internal Server Error   
+```
+'err'
+```
+
 ***
 ### `GET` Find User     
 > 가장 초기 메인 화면에서, 로그인 시도 시에, PW찾기 페이지로 이동해서, email 기준으로 사용자 id 찾고, 임시 비밀번호를 유저에게 보내주기   
