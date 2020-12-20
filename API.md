@@ -1065,16 +1065,8 @@ all {약정보}
 
 📥 Request
 ```
+(params로 전달)
 id: 약 id
-name: 약 이름
-ex) 
-{
-    "medicine":
-    {
-        "name": "오메가정",
-        "id": 1
-    }
-}
 ```
 📤 Response
 - 200: OK
