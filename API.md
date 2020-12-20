@@ -200,13 +200,13 @@ JWT 활용
 
 📥 Request 
 ```
-redirect('/');
+id : token으로 등록된 user id
 ```
 
 📤 Response
 - 200:OK
 ```
-email: email
+redirect : ('/')
 ```
 - 400
 ```
