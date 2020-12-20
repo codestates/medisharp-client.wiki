@@ -262,6 +262,33 @@ mobile : mobile
 ```
 
 ***
+### `GET` User Info
+> 회원정보가져오기
+
+`http://localhost:4000/users` 
+
+📥 Request 
+```
+id : user_id(token)
+```
+
+📤 Response
+- 200:OK
+```
+email
+full_name
+mobile
+```
+- 400
+```
+'you are currently not logined'
+```
+- 500: Internal Server Error
+```
+'err'
+```
+
+***
 ### `GET` Get Today Checked   
 > main_status page에 들어가자마자 GET 요청을 보내어 <관리 메세지(ex. 어제는 총 6알 중 6알을 복용하셨군요)>를    
 계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.    
