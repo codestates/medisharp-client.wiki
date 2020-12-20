@@ -1,103 +1,5 @@
-### `GET` Find ID    
-> 가장 초기 메인 화면에서, 로그인 시도 시에, ID찾기 페이지로 이동해서, mobile과 가입한 이름 기준으로 ID찾음   
-
-`http://localhost:4000/users/email`    
-
-📥 Request    
-```   
-full_name: full_name,   
-mobile: mobile,   
-```
-
-📤 Response   
-- 200:OK   
-```
-email: email   
-```
-- 404   
-```
-"해당하는 유저 정보가 없습니다. 회원가입 혹은 소셜로그인을 시도해보세요"   
-```
-- 500: Internal Server Error   
-```
-'err'
-```
-
-### `GET` Email Check    
-> 회원 가입시 중복 이메일 체크  
-
-`http://localhost:4000/users/email`    
-
-📥 Request    
-```   
-email
-```
-
-📤 Response   
-- 200:OK   
-```
-'중복된 메일이 없습니다. 해당 메일로 회원가입이 가능합니다'  
-```
-- 404   
-```
-"중복된 메일이 존재합니다."   
-```
-- 500: Internal Server Error   
-```
-'err'
-```
-
 ***
-### `GET` Find User     
-> 가장 초기 메인 화면에서, 로그인 시도 시에, PW찾기 페이지로 이동해서, email 기준으로 사용자 id 찾고, 임시 비밀번호를 유저에게 보내주기   
-
-`http://localhost:4000/users/id`    
-
-📥 Request    
-```
-email: email,
-```
-
-📤 Response   
-- 200:OK
-```
-id: 해당 email을 가진 user의 id
-```
-- 400   
-```
-"해당하는 유저 정보가 없습니다."
-```
-- 500: Internal Server Error   
-```
-'err'
-```
-
-***
-### `PATCH` Edit PW      
-> 임시 비밀번호를 보냄과 동시에 users DB에서 비밀번호 수정해주기   
-
-`http://localhost:4000/users/password`    
-
-📥 Request    
-```
-id: id,   
-(변경할)password_to_edit: (변경할)password_to_edit
-
-```
-
-📤 Response   
-- 200:OK   
-```
-(변경된)password: (변경된)password
-```
-- 400   
-```
-"해당하는 유저 정보가 없습니다."
-```
-- 500: Internal Server Error   
-```
-'err'
-```
+## 회원 관련 API
 
 
 ***
@@ -117,14 +19,122 @@ login : 'basic'
 
 📤 Response   
 - 200: OK   
-- 409     
+- 409: fail     
 ```
-'해당 이메일로는 이미 가입되어 있습니다'.
+'Already a Registered User.'
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
+
+### `GET` Email Check    
+> 회원 가입시 이메일 중복 여부 확인  
+
+`http://localhost:4000/users/email`    
+
+📥 Request    
+```   
+email: email
+```
+
+📤 Response   
+- 200: OK   
+```
+'사용 가능한 이메일입니다.'  
+```
+- 201: fail  
+```
+'이미 가입되어있는 이메일입니다. 혹시 비밀번호를 잊으셨나요?'   
+```
+- 400: fail  
+```
+'이미 가입되어있는 이메일입니다. 혹시 비밀번호를 잊으셨나요?'   
+```
+- 500: Internal Server Error   
+```
+'Some Internal Server Error occurred.'
+```
+
+### `GET` Find ID    
+> 앱의 첫 화면에서 로그인을 시도하다가 ID를 잊었을 때, ID찾기 페이지로 이동해서 mobile과 full_name으로 ID를 찾는다.   
+
+`http://localhost:4000/users/email`    
+
+📥 Request    
+```   
+full_name: full_name,   
+mobile: mobile
+```
+
+📤 Response   
+- 200: OK   
+```
+email: email   
+```
+- 201: fail   
+```
+'Unvaild Info. Try to Sign up or Social Login.'
+```
+- 404: fail   
+```
+'Unvaild Info. Try to Sign up or Social Login.'
+```
+- 500: Internal Server Error   
+```
+'Some Internal Server Error occurred.'
+```
+
+***
+### `GET` Find User     
+> 앱의 첫 화면에서 로그인을 시도하다가 비밀번호를 잊었을 때, 비밀번호 찾기 페이지로 이동해서 email을 기준으로 사용자의 user_id를 찾고, 임시 비밀번호를 보내준다.   
+
+`http://localhost:4000/users/id`    
+
+📥 Request    
+```
+email: email
+```
+
+📤 Response   
+- 200: OK
+```
+id: 해당 email을 가진 user의 id,
+password: 해당 user의 password
+```
+- 400: fail   
+```
+'Unvaild Info. Try to Sign up or Social Login'
+```
+- 500: Internal Server Error   
+```
+'Some Internal Server Error occurred.',
+```
+
+***
+### `PATCH` Edit Temp PW      
+> 임시 비밀번호를 보냄과 동시에 users DB에서 비밀번호 수정해주기   
+
+`http://localhost:4000/users/password`    
+
+📥 Request    
+```
+id: user_id,   
+password: (변경할)password
+
+```
+
+📤 Response   
+- 200: OK   
+- 400: fail
+```
+'fail to change password.'
+```
+- 500: Internal Server Error   
+```
+'Some Internal Server Error occurred.'
+```
+
 
 ***
 ### `GET` Go Social Login Page
@@ -148,7 +158,7 @@ const kakaoAuthUrl =
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -173,14 +183,14 @@ profile_request = requests.get(
 
 ```
 📤 Response
-- 200:OK (회원가입 진행)
+- 200: OK (회원가입 진행)
 ```
 'status': 'success',
 'message': '회원가입 되었습니다.',
 'Authorization': token
 
 ```
-- 201:OK (기존 가입 고객 로그인 진행)
+- 201: OK (기존 가입 고객 로그인 진행)
 ```
 'status': 'already signin',
 'message': '이미 가입된 회원입니다.',
@@ -188,7 +198,7 @@ profile_request = requests.get(
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -199,13 +209,21 @@ profile_request = requests.get(
 
 📥 Request
 ```
-email: email
+email: email,
 password: password
 ```
 📤 Response
 - 200: OK
 ```
-JWT 활용
+Authorization: 발급한 token
+```
+- 201: fail
+```
+'unvalid user password'
+```
+or
+```
+'unvalid user email'
 ```
 - 401: Unauthorized
 ```
@@ -213,14 +231,14 @@ JWT 활용
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
 
 ***
-### `POST` Logout
-> 로그아웃
+### `PATCH` User Info
+> 회원정보수정
 
-`http://localhost:4000/users/logout` 
+`http://localhost:4000/users/id` 
 
 📥 Request 
 ```
@@ -228,61 +246,18 @@ id : token으로 등록된 user id
 ```
 
 📤 Response
-- 200:OK
+- 200: OK
 ```
-redirect : ('/')
+mobile : 수정한 mobile,
+full_name : 수정한 full_name
 ```
-- 400
+- 400: Fail
 ```
-'you are currently not logined'
-```
-- 500: Internal Server Error
-```
-'err'
-```
-
-***
-### `DELETE` User Info
-> 회원탈퇴
-
-`http://localhost:4000/users` 
-
-📥 Request 
-
-📤 Response
-- 200:OK
-```
-session.destroy()
+'Fail To Change Your Data.'
 ```
 - 500: Internal Server Error
 ```
-'err'
-```
-
-***
-### `PATCH` User Info
-> 회원정보수정
-
-`http://localhost:4000/users` 
-
-📥 Request 
-```
-password: password,
-mobile : mobile
-```
-
-📤 Response
-- 200:OK
-```
-정보수정 완료
-```
-- 400
-```
-'you are currently not logined'
-```
-- 500: Internal Server Error
-```
-'err'
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -297,19 +272,65 @@ id : user_id(token)
 ```
 
 📤 Response
-- 200:OK
+- 200: OK
 ```
 email
 full_name
 ```
-- 400
+- 400: Fail
 ```
 'you are currently not logined'
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
+
+***
+### `POST` Logout
+> 로그아웃
+
+`http://localhost:4000/users/logout` 
+
+📥 Request 
+```
+id : user id(token)
+```
+
+📤 Response
+- 200: OK
+```
+redirect : ('/')
+```
+- 400
+```
+'You Are Currently Not Logined.'
+```
+- 500: Internal Server Error
+```
+''Some Internal Server Error occurred.'
+```
+
+***
+### `DELETE` User Info
+> 회원탈퇴
+
+`http://localhost:4000/users/signout` 
+
+📥 Request 
+```
+id : user id(token)
+```
+📤 Response
+- 200: OK
+- 500: Internal Server Error
+```
+'Some Internal Server Error occurred.'
+```
+
+
+***
+## 회원 관련 API
 
 ***
 ### `GET` Get Today Checked   
