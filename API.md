@@ -329,7 +329,7 @@ id : user id(token)
 ```
 
 ***
-## 알람 등록 관련 API
+## 알람 등록을 위한 API
 client에서는 전반적으로 
 ```
 axios(post, Post Medicine api) 
@@ -372,16 +372,10 @@ usersid : 세션으로 인증받은 usersid 와 함께
 📤 Response
 - 200: OK
 ```
-{
-    'status': 'OK',
-    'message': 'Successfully get monthly checked.',
-    'medicine_id' : [medicine_id1, medicine_id2, ...] (medicines 테이블에 insert된 data들의 id)
+'medicine_id' : [medicine_id1, medicine_id2, ...] (medicines 테이블에 insert된 data들의 id)
 
-}
 ex) 
 {
-    "status": "OK",
-    "message": "Successfully get monthly checked.",
     "medicine_id": [
         30,
         31
@@ -390,17 +384,11 @@ ex)
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 ***
 ### `POST` Post Schedules Common
@@ -449,17 +437,11 @@ ex)
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 
@@ -506,19 +488,13 @@ ex)
     }
 }
 ```
-- 401: Unauthorized
+- 401: Fail
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -550,19 +526,13 @@ ex)
     "message": 'Successfully post schedules_common_id, medicines_id in schedules_medicines table.',
 }
 ```
-- 401: Unauthorized
+- 401: Fail
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -573,7 +543,7 @@ ex)
 
 📥 Request
 ```
-user_id : 토큰으로 인증된 연재 유저정보
+user_id : 토큰으로 인증된 연재 유저정보,
 medicine_id : medicine_id
 
 ex)
@@ -587,29 +557,18 @@ ex)
 ```
 📤 Response
 - 200: OK
-``` 
-{
-    "status": 'OK',
-    "message": 'Successfully post schedules_common_id, medicines_id in schedules_medicines table.',
-}
-```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
+
 ***
-## 로그인 후 메인페이지 관련 API
+## 알람 일정 관련 API
 
 ***
 ### `GET` Get Today Checked   
@@ -647,11 +606,8 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
-
-***
-## 일정 정보 관련 API
 
 ***
 ### `GET` Get Monthly Checked   
@@ -699,17 +655,11 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 - 401: Unauthorized
 ```
-{
-        "status": "fail",
-        "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 1. 클라에서 오늘 날짜를 보내줌   
 2. 서버에서는 오늘 날짜에서 YY-MM + user_id(session) /    
@@ -767,17 +717,15 @@ memo
 📥 Request
 ```
 schedules_common_id : id
-
 ```
 📤 Response
-- 200: OK
-  
+- 200: OK  
 ```
 medicine name 
 ```
 - 500: Internal Server Error
 ```
-'err'
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -820,17 +768,11 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 - 401: Unauthorized
 ```
-{
-        "status": "fail",
-        "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -847,25 +789,13 @@ schedules_common_id: id
 ```
 📤 Response
 - 200: OK   
-```
-{
-    "status": "OK",
-    "message": "Successfully delete all schedules common and date."
-}
-```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -882,25 +812,13 @@ uesr_id
 ```
 📤 Response
 - 200: OK
-```
-{
-     'status': 'OK',
-     'message': 'Successfully delete clicked schedules date.',
- }
-```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -947,17 +865,11 @@ ex)
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -988,17 +900,11 @@ ex)
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -1018,10 +924,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 - 200: OK
 약 이름이 중복된 경우가 있기 때문에 약 id값도 함께 응답해줍니다.
 ```
-{
-    "status": "OK",
-    "message": "Successfully get my medicines.",
-    "ressults": [
+[
         {
             "id": 1,
             "name": "오메가정",
@@ -1035,22 +938,15 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
             "camera": true,
             "image_dir": 'https://medisharp.s3.ap-northeast-2.amazonaws.com//5555555-DCC1-451F-B331-458580722917.jpg_L'
         }
-    ]
-}
+]
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 *** 
@@ -1070,10 +966,7 @@ name: 약 이름
 - 200: OK
 camera는 이미 client가 알고있기때문에 따로 응답해주지 않습니다. 
 ```
-{
-    "status": "OK",
-    "message": "Successfully get my medicines.",
-    "results": [
+[
         {
             "title": "혈액순환에 좋음!",
             "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image1.jpg",
@@ -1081,17 +974,13 @@ camera는 이미 client가 알고있기때문에 따로 응답해주지 않습�
             "capacity": "매일 3알",
             "validity": "개봉 후 1년"
         }
-    ]
-}
+]
 ```
 > camera가 true인 경우 image_dir, title, camera값은 Medicines DB에서, 나머지 validity, capacity, effect정보는 openAPI를 통해 가져옵니다. 
 - 200: OK
 camera는 이미 client가 알고있기때문에 따로 응답해주지 않습니다. 
 ```
-{
-    "status": "OK",
-    "message": "Successfully get my medicines.",
-    "results": [
+[
         {
             "title": "머리 아플 때 먹어",
             "image_dir": "https://s3.amazonaws.com/bucketname/foldername/image2.jpg",
@@ -1110,22 +999,15 @@ camera는 이미 client가 알고있기때문에 따로 응답해주지 않습�
                 "이 약은 가능한 최단기간동안 최소 유효용량으로 복용한다."
             ]
         }
-    ]
-}
+]
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -1154,26 +1036,16 @@ ex)
 - 200: OK
 ```
 {
-    "status": "OK",
-    "message": "Successfully Convert check False to True or True to False.",
-    "results": {
         "check": true[상태 변경된 check bool값]
-    }
 } 
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 ***
@@ -1189,26 +1061,13 @@ id: 약 id
 ```
 📤 Response
 - 200: OK
-```
-{
-    "status": "OK",
-    "message": "Successfully delete this medicines."
-}
-```
-
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 ***
 ### `PATCH` Edit My Medicine
@@ -1238,25 +1097,15 @@ usersid : 세션으로 인증받은 usersid 와 함께
 📤 Response
 - 200: OK
 ```
-{
-    "status": "OK",
-    "message": "Successfully Edit My Medicines.",
-    "results": 수정된 약의 id
-}
+results: 수정된 약의 id
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+Provide a valid auth token.
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
 
 
@@ -1285,27 +1134,17 @@ form_data.append('image', {
 📤 Response
 - 200: OK
 ```
-{
-    'status': 'OK',
-    'message': 'Successfully upload to S3',
-    'img_s3_link' : 'S3에 저장된 이미지 링크주소'
-
-}
+'img_s3_link' : 'S3에 저장된 이미지 링크주소'
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token.'
 ```
 - 500: Internal Server Error
 ```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+'Some Internal Server Error occurred.'
 ```
+
 ***
 ### `POST` Predict Medicine Name
 > 사용자가 촬영한 후 최종 선택(체크 버튼)을 누른 이미지가 서버로 전송되고, 해당 이미지를 cnn모델을 통해 약 이름을 예측하여 이를 응답한다. 
@@ -1328,25 +1167,15 @@ form_data.append('image', {
 📤 Response
 - 200: OK
 ```
-{
-    'status': 'OK',
-    'message': 'Successfully predict image class',
-    'prediction' : 예측한 약 이름
-}
+prediction : 예측한 약 이름
 ```
 - 401: Unauthorized
 ```
-{
-     "status": "fail",
-     "message": "Provide a valid auth token.",
-}
+'Provide a valid auth token./
 ```
 - 500: Internal Server Error
-```
-{
-    "status": "Internal Server Error",
-    "message": "Some Internal Server Error occurred."
-}
+``
+'Some Internal Server Error occurred.'
 ```
 
 ***
