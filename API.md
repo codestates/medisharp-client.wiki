@@ -301,7 +301,6 @@ id : user_id(token)
 ```
 email
 full_name
-mobile
 ```
 - 400
 ```
