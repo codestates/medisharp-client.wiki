@@ -235,20 +235,28 @@ or
 ```
 
 ***
-### `PATCH` User Info
+### `PATCH` Edit User Info
 > 회원정보수정
 
-`http://localhost:4000/users/id` 
+`http://localhost:4000/users` 
 
 📥 Request 
 ```
-id : token으로 등록된 user id
+{
+    "users":
+    {
+        "mobile": 수정하였거나 빈칸인 폰번호 ,
+        "full_name": 수정하였거나 하지않은 이름,
+        "password": 수정하였거나 빈칸인 비밀번호
+
+    }
+}
 ```
 
 📤 Response
 - 200: OK
 ```
-mobile : 수정한 mobile,
+email : 수정한 email,
 full_name : 수정한 full_name
 ```
 - 400: Fail
