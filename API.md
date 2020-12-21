@@ -256,8 +256,14 @@ or
 📤 Response
 - 200: OK
 ```
-email : 수정한 email,
-full_name : 수정한 full_name
+{
+    "status": "OK",
+    "message": "Successfully changed to personal data.",
+    "results": {
+        "email" : 수정된 email,
+        "full_name" : 수정된 full_name
+    }
+}
 ```
 - 400: Fail
 ```
@@ -269,7 +275,7 @@ full_name : 수정한 full_name
 ```
 
 ***
-### `GET` User Info
+### `GET` Get User Info
 > 회원정보가져오기
 
 `http://localhost:4000/users` 
