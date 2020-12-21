@@ -1,4 +1,4 @@
-### - [About Project]
+### - About Project
    - [약올림](https://github.com/codestates/medisharp-client/wiki)
 ### - Team: Medi#
    - [Worklog](https://github.com/codestates/SAFU-client/wiki/Worklog)
@@ -11,5 +11,5 @@
    - [UI&UX](https://github.com/codestates/medisharp-client/wiki/UI&UX)
    - [API Document](https://github.com/codestates/medisharp-client/wiki/API)
    - [Web View](https://github.com/codestates/medisharp-client/wiki/Web-View)
-### - [Reference]
+### - Reference
    - [Reference](https://github.com/codestates/medisharp-client/wiki/Reference)
