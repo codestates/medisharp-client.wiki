@@ -301,7 +301,7 @@ full_name
 ```
 
 ***
-### `POST` Logout
+### `POST` Logout => 사용하지 않음(즉, 지원하지 않음)
 > 로그아웃
 
 `http://localhost:4000/users/logout` 
