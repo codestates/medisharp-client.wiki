@@ -1,8 +1,8 @@
 ### - About Project
    - [약올림](https://github.com/codestates/medisharp-client/wiki)
 ### - Team: Medi#
-   - [Worklog](https://github.com/codestates/SAFU-client/wiki/Worklog)
-   - [Team Rule](https://github.com/codestates/SAFU-client/wiki/Team-Rules)
+   - [Worklog](https://github.com/codestates/medisharp-client/wiki/Worklog)
+   - [Team Rule](https://github.com/codestates/medisharp-client/wiki/Team-Rules)
 ### - Service Requirements
    - [Requirements](https://github.com/codestates/medisharp-client/wiki/Requirements)
    - [DB schema](https://github.com/codestates/medisharp-client/wiki/DB-Schema)
