@@ -1188,14 +1188,14 @@ prediction : 예측한 약 이름
 'Provide a valid auth token./
 ```
 - 500: Internal Server Error
-``
+```
 'Some Internal Server Error occurred.'
 ```
 
+
+
 ***
-## hoxy API
-***
-제외한 API들 우선 하단에 정리해둘게요! 나중에 필요할지도 모르니
+## hoxy API - 제외된 API들 
 
 ***
 ### `GET` Get Clicked Day Checked/Time
