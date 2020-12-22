@@ -15,12 +15,14 @@
  - Contributions 
 
      - Basic 
+
        - 
 
      - Front 
-        - 
 
-    - Back
+       - 
+
+     - Back
 
 </div>
 </details>
@@ -36,9 +38,12 @@
 
      - Basic 
 
-     - Front 
+       -
+
+     - Front
 
      - Back 
+
        - 
 
 </div>
@@ -53,12 +58,15 @@
  - Contributions 
 
      - Basic 
+
        - 
 
      - Front 
+
        - 
 
      - Back 
+
        - 
 
 </div>
@@ -74,12 +82,15 @@
  - Contributions 
 
      - Basic 
+
        - 
 
      - Front 
+
        - 
 
      - Back 
+
        - 
 
 </div>
