@@ -299,32 +299,6 @@ full_name
 ```
 'Some Internal Server Error occurred.'
 ```
-
-***
-### `POST` Logout => 사용하지 않음(즉, 지원하지 않음)
-> 로그아웃
-
-`http://localhost:4000/users/logout` 
-
-📥 Request 
-```
-id : user id(token)
-```
-
-📤 Response
-- 200: OK
-```
-redirect : ('/')
-```
-- 400
-```
-'You Are Currently Not Logined.'
-```
-- 500: Internal Server Error
-```
-''Some Internal Server Error occurred.'
-```
-
 ***
 ### `DELETE` User Info
 > 회원탈퇴
@@ -1219,3 +1193,28 @@ time
 ```
 'err'
 ```
+***
+### `POST` Logout
+> 로그아웃
+
+`http://localhost:4000/users/logout` 
+
+📥 Request 
+```
+id : user id(token)
+```
+
+📤 Response
+- 200: OK
+```
+redirect : ('/')
+```
+- 400
+```
+'You Are Currently Not Logined.'
+```
+- 500: Internal Server Error
+```
+''Some Internal Server Error occurred.'
+```
+
