@@ -1,7 +1,7 @@
 ## 약 복용 관리 서비스 '약올림'
 ### 건강도, 편리함도 한 단계 올려보세요. 
 
-![wikihome (1)](https://user-images.githubusercontent.com/64362737/102846793-43c72b80-4454-11eb-8094-b71dca2e3343.jpg)
+![1653076](https://user-images.githubusercontent.com/8890754/103007382-a7497a00-4576-11eb-8bf2-1cd86f8f317e.png)
 
 이게 무슨 약이었더라? 😅    
 이 약 어떻게 먹는 거였지? 😰    
