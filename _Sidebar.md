@@ -10,6 +10,6 @@
    - [FlowChart](https://github.com/codestates/medisharp-client/wiki/Flowchart)
    - [UI&UX](https://github.com/codestates/medisharp-client/wiki/UI&UX)
    - [API Document](https://github.com/codestates/medisharp-client/wiki/API)
-   - [Web View](https://github.com/codestates/medisharp-client/wiki/Web-View)
+   - [App View](https://github.com/codestates/medisharp-client/wiki/Web-View)
 ### - Reference
    - [Reference](https://github.com/codestates/medisharp-client/wiki/Reference)
