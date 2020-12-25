@@ -6,7 +6,7 @@
 ### `POST` Signup   
 > 회원 가입 페이지   
 
-`http://localhost:4000/users/signup`    
+`http://127.0.0.1:5000/users/signup`    
 
 📥 Request    
 ```
@@ -31,7 +31,7 @@ login : 'basic'
 ### `GET` Email Check    
 > 회원 가입시 이메일 중복 여부 확인  
 
-`http://localhost:4000/users/email`    
+`http://127.0.0.1:5000/users/email`    
 
 📥 Request    
 ```   
@@ -41,15 +41,15 @@ email: email
 📤 Response   
 - 200: OK   
 ```
-'사용 가능한 이메일입니다.'  
+'You can use this email'  
 ```
 - 201: fail  
 ```
-'이미 가입되어있는 이메일입니다. 혹시 비밀번호를 잊으셨나요?'   
+'Already used Info, Try to Find ID or use another Info'   
 ```
 - 400: fail  
 ```
-'이미 가입되어있는 이메일입니다. 혹시 비밀번호를 잊으셨나요?'   
+'Unvalid INFO, Try again"   
 ```
 - 500: Internal Server Error   
 ```
@@ -59,7 +59,7 @@ email: email
 ### `GET` Find ID    
 > 앱의 첫 화면에서 로그인을 시도하다가 ID를 잊었을 때, ID찾기 페이지로 이동해서 mobile과 full_name으로 ID를 찾는다.   
 
-`http://localhost:4000/users/email`    
+`http://127.0.0.1:5000/users/email`    
 
 📥 Request    
 ```   
@@ -74,7 +74,7 @@ email: email
 ```
 - 201: fail   
 ```
-'Unvaild Info. Try to Sign up or Social Login.'
+'Unexpected mobile info'
 ```
 - 404: fail   
 ```
@@ -89,7 +89,7 @@ email: email
 ### `GET` Find User     
 > 앱의 첫 화면에서 로그인을 시도하다가 비밀번호를 잊었을 때, 비밀번호 찾기 페이지로 이동해서 email을 기준으로 사용자의 user_id를 찾고, 임시 비밀번호를 보내준다.   
 
-`http://localhost:4000/users/id`    
+`http://127.0.0.1:5000/users/id`    
 
 📥 Request    
 ```
@@ -115,7 +115,7 @@ password: 해당 user의 password
 ### `PATCH` Edit Temp PW      
 > 임시 비밀번호를 보냄과 동시에 users DB에서 비밀번호 수정해주기   
 
-`http://localhost:4000/users/password`    
+`http://127.0.0.1:5000/users/password`    
 
 📥 Request    
 ```
@@ -140,7 +140,7 @@ password: (변경할)password
 ### `GET` Go Social Login Page
 > client에서 href로 링크 이동하게 되면, get method로 소셜 로그인 실행
 
-`http://localhost:5000/auth/kakao`
+`http://127.0.0.1:5000/users/auth/kakao`
 
 📥 Request
 ```
@@ -165,7 +165,7 @@ const kakaoAuthUrl =
 ### `GET` Social Login / Redirect Page
 > 유저가 소셜에 request token 요청하며 redirect page로 이동되며, 서버가 소셜에 token을 기반으로 인증을 요청하는 client화됨.
 
-`http://localhost:5000/auth/kakao/callback`
+`http://127.0.0.1:5000/users/auth/kakao/callback`
 
 📥 Request
 ```
@@ -186,14 +186,14 @@ profile_request = requests.get(
 - 200: OK (회원가입 진행)
 ```
 'status': 'success',
-'message': '회원가입 되었습니다.',
+'message': 'you become a member for our service',
 'Authorization': token
 
 ```
 - 201: OK (기존 가입 고객 로그인 진행)
 ```
 'status': 'already signin',
-'message': '이미 가입된 회원입니다.',
+'message': 'you become a member for our service',
 'Authorization': token
 ```
 - 500: Internal Server Error
@@ -205,7 +205,7 @@ profile_request = requests.get(
 ### `POST` Login
 > 일반회원가입을 통한 고객
 
-`http://localhost:4000/users/login`
+`http://127.0.0.1:5000/users/login`
 
 📥 Request
 ```
@@ -238,7 +238,7 @@ or
 ### `PATCH` Edit User Info
 > 회원정보수정
 
-`http://localhost:4000/users` 
+`http://127.0.0.1:5000/users` 
 
 📥 Request 
 ```
@@ -278,7 +278,7 @@ or
 ### `GET` Get User Info
 > 회원정보가져오기
 
-`http://localhost:4000/users` 
+`http://127.0.0.1:5000/users` 
 
 📥 Request 
 ```
@@ -299,22 +299,6 @@ full_name
 ```
 'Some Internal Server Error occurred.'
 ```
-***
-### `DELETE` User Info
-> 회원탈퇴
-
-`http://localhost:4000/users/signout` 
-
-📥 Request 
-```
-id : user id(token)
-```
-📤 Response
-- 200: OK
-- 500: Internal Server Error
-```
-'Some Internal Server Error occurred.'
-```
 
 ***
 ## 알람 등록을 위한 API
@@ -330,7 +314,7 @@ axios(post, Post Medicine api)
 ### `POST` Post Medicine
 > 알람등록 시에, 여러 개의 약 정보가 배열형태로 주어졌을 때 각 약 정보를 DB에 등록
 
-`http://localhost:4000/medicines`
+`http://127.0.0.1:5000/medicines`
 
 📥 Request
 usersid : 세션으로 인증받은 usersid 와 함께 
@@ -382,7 +366,7 @@ ex)
 ### `POST` Post Schedules Common
 > 일정정보(통합) 등록하기
 
-`http://localhost:4000/schedules-commons`
+`http://127.0.0.1:5000/schedules-commons`
 
 📥 Request
 ```
@@ -437,7 +421,7 @@ ex)
 ### `POST` Post Schedules Date
 > 일정정보(통합)기반으로 날짜/주기 계산해서 각 일자별 일정 등록하기
 
-`http://localhost:4000/schedules-commons/schedules-dates`
+`http://127.0.0.1:5000/schedules-commons/schedules-dates`
 
 📥 Request
 ```
@@ -489,7 +473,7 @@ ex)
 ### `POST` Post Schedules_common_medicine
 > 위의 과정에서 전달된 id 값을 바탕으로 N:N 테이블에 id 값 저장
 
-`http://localhost:4000/medicines/schedules-medicines`
+`http://127.0.0.1:5000/medicines/schedules-medicines`
 
 📥 Request
 ```
@@ -527,7 +511,7 @@ ex)
 ### `POST` Post Users_medicine
 > 위의 과정에서 전달된 id 값을 바탕으로 N:N 테이블에 id 값 저장
 
-`http://localhost:4000/medicines/users-medicines`
+`http://127.0.0.1:5000/medicines/users-medicines`
 
 📥 Request
 ```
@@ -563,7 +547,7 @@ ex)
 > main_status page에 들어가자마자 GET 요청을 보내어 <관리 메세지(ex. 어제는 총 6알 중 6알을 복용하셨군요)>를    
 계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.    
 
-`http://localhost:5000/schedules-dates/check/today`   
+`http://127.0.0.1:5000/schedules-dates/check/today`   
 
 📥 Request
 ```
@@ -601,7 +585,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ### `GET` Get Monthly Checked   
 > calendar page에 들어가자마자 GET 요청을 보내어 복용현황을 보내주어 달력에 색으로 표시해주기 위해 해당 월에 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.(default는 당월)   
 
-`http://localhost:5000/schedules-dates/check/month`   
+`http://127.0.0.1:5000/schedules-dates/check/month`   
 
 📥 Request
 Request headers에 'Authorization': token화된 user의 id
@@ -663,7 +647,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 > 특정한 날짜의 일정을 클릭했을 경우, 해당일정 정보값 받아오기   
 > push check 페이지에서 schedule_common id 서치하는 통신에서 재사용
 
-`http://localhost:5000/schedules-commons`
+`http://127.0.0.1:5000/schedules-commons`
 
 📥 Request
 ```
@@ -700,7 +684,7 @@ memo
 ### `GET` Get Clicked Day Medicine
 > 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 기등록된 약 정보
 
-`http://localhost:5000/medicines?schedules_common_id`
+`http://127.0.0.1:5000/medicines?schedules_common_id`
 
 📥 Request
 ```
@@ -721,7 +705,7 @@ medicine name
 > 달력 기준으로 유저의 복용 현황 보여주기   
 > 메인 페이지에서 오늘의 알람 리스트 보여주기 / 캘린더 페이지에서 클릭한 날짜 알람리스트 보여주기
 
-`http://localhost:5000/schedules-dates/schedules-commons/alarm?date`   
+`http://127.0.0.1:5000/schedules-dates/schedules-commons/alarm?date`   
 
 📥 Request   
 ```
@@ -769,7 +753,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 1) schedule_common id 해당 데이터를 기준으로, schedules_date DB 삭제
 2) schedule_common id 해당 데이터를 기준으로, schedules_common DB 삭제
 
-`http://localhost:4000/schedules-commons/schedules_dates`
+`http://127.0.0.1:5000/schedules-commons/schedules_dates`
 
 📥 Request
 ```
@@ -790,7 +774,7 @@ schedules_common_id: id
 ### `DELETE` Delete just Clicked Alarm
 > 클릭한 날짜/해당 일정만 삭제하기
 
-`http://localhost:4000/schedules-commons/schedules_dates`
+`http://127.0.0.1:5000/schedules-commons/schedules_dates`
 
 📥 Request
 ```
@@ -813,7 +797,7 @@ uesr_id
 ### `PATCH` Edit Schedules Common
 > 일정정보(통합) 수정하기
 
-`http://localhost:4000/schedules-commons`
+`http://127.0.0.1:5000/schedules-commons`
 
 📥 Request
 ```
@@ -864,7 +848,7 @@ ex)
 ### `PATCH` Edit Schedules Date
 > 일정정보(통합)기반으로 날짜/주기 계산해서 각 일자별 일정 수정하기
 
-`http://localhost:4000/schedules-commons/schedules-dates`
+`http://127.0.0.1:5000/schedules-commons/schedules-dates`
 
 📥 Request
 ```
@@ -902,7 +886,7 @@ ex)
 ### `GET` Get My Medicines
 > 내가 등록한 약 현황 보기
 
-`http://localhost:4000/medicines`
+`http://127.0.0.1:5000/medicines`
 
 📥 Request
 ```
@@ -941,7 +925,7 @@ users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ### `GET` Get My Medicine Info
 > 카메라로 등록한 약과 직접 등록한 약의 목록을 하나의 uri에서 camera의 true/false에 따라 코드분기를 통해 구현
 
-`http://localhost:4000/medicines/name`
+`http://127.0.0.1:5000/medicines/name`
 
 📥 Request
 ```
@@ -1003,7 +987,7 @@ camera는 이미 client가 알고있기때문에 따로 응답해주지 않습�
 > 약 복용 여부 체크 박스 상태 변경을 위한 API. 해당 날짜/시간의 알람 check을 true->false or false->true로 상태변경 해주면 됨. 
 > push를 통한 check 값 수정시에도 이 API를 동일하게 사용하면 됨.
 
-`http://localhost:4000/schedules_dates/check`
+`http://127.0.0.1:5000/schedules_dates/check`
 
 📥 Request
 ```
@@ -1040,7 +1024,7 @@ ex)
 ### `DELETE` Delete My Medicine
 > 특정 약 삭제하기
 
-`http://localhost:4000/medicines`
+`http://127.0.0.1:5000/medicines`
 
 📥 Request
 ```
@@ -1063,7 +1047,7 @@ id: 약 id
 * 사진도 새로 등록 가능 즉 client에서의 flow는
 사진 찍고-> 예측단계를 거치지 않고 ->체크화면(해당 사진으로 수정하시겟습니까?) 했을때 S3 업로드 후(Upload Medicine API), 링크 받아오기 -> 수정페이지에서 나머지 수정하고 S3 업로드 주소 저장하기-> 수정완료 누르면 -> 그때 Edit My Medicine API 실행* 
 
-`http://localhost:4000/medicines`
+`http://127.0.0.1:5000/medicines`
 
 📥 Request
 usersid : 세션으로 인증받은 usersid 와 함께 
@@ -1105,7 +1089,7 @@ Provide a valid auth token.
 ### `POST` Upload Medicine to S3
 > 알람등록 전에, 약 이미지를 S3에 업로드 한 후, 링크를 응답받는다
 
-`http://localhost:4000/medicines/upload`
+`http://127.0.0.1:5000/medicines/upload`
 
 📥 Request
 ```
@@ -1137,7 +1121,7 @@ form_data.append('image', {
 ### `POST` Predict Medicine Name
 > 사용자가 촬영한 후 최종 선택(체크 버튼)을 누른 이미지가 서버로 전송되고, 해당 이미지를 cnn모델을 통해 약 이름을 예측하여 이를 응답한다. 
 
-`http://localhost:4000/medicines/image`
+`http://127.0.0.1:5000/medicines/image`
 
 📥 Request
 ```
@@ -1166,55 +1150,4 @@ prediction : 예측한 약 이름
 'Some Internal Server Error occurred.'
 ```
 
-
-
-***
-## hoxy API - 제외된 API들 
-
-***
-### `GET` Get Clicked Day Checked/Time
-> 특정한 날짜의 일정을 클릭했을 경우, 해당날짜/일정의 check값과 time값
-
-`http://localhost:4000/schedules-dates/{schedules_common_id}`
-
-📥 Request
-```
-schedules_common_id : id
-date : 클릭한 날짜
-users_id : 인증방식으로 세션 유지되는 users_id 인증값
-```
-📤 Response
-- 200: OK
-```
-check
-time
-```
-- 500: Internal Server Error
-```
-'err'
-```
-***
-### `POST` Logout
-> 로그아웃
-
-`http://localhost:4000/users/logout` 
-
-📥 Request 
-```
-id : user id(token)
-```
-
-📤 Response
-- 200: OK
-```
-redirect : ('/')
-```
-- 400
-```
-'You Are Currently Not Logined.'
-```
-- 500: Internal Server Error
-```
-''Some Internal Server Error occurred.'
-```
 
