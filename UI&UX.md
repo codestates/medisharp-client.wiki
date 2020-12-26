@@ -1,5 +1,5 @@
 - Navigation Bar Version
-![Group 166](https://user-images.githubusercontent.com/57041121/103146894-0257b880-4793-11eb-84db-176085430fa7.png)
+![Group 187](https://user-images.githubusercontent.com/8890754/103154689-694d8f80-47dc-11eb-827e-fef3043fd67a.png)
 
 - Other Concepts Version
-![Group 184](https://user-images.githubusercontent.com/57041121/103146983-c07b4200-4793-11eb-98ef-bcd3d5129e68.png)
+![Group 188](https://user-images.githubusercontent.com/8890754/103154692-6e124380-47dc-11eb-85b4-48d61f4f1725.png)
