@@ -1,1 +1,1 @@
-![DB Schema](https://user-images.githubusercontent.com/64362737/102795313-f6b16e00-43ef-11eb-9a59-a9a2644a203c.png)
+![스크린샷 2020-12-26 오후 3 46 04](https://user-images.githubusercontent.com/57041121/103146823-09ca9200-4792-11eb-957a-7aefab66d266.png)
