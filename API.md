@@ -301,7 +301,7 @@ full_name
 ```
 
 ***
-## 알람 등록을 위한 API
+## 일정 등록을 위한 API
 client에서는 전반적으로 
 ```
 axios(post, Post Medicine api) 
@@ -540,7 +540,7 @@ ex)
 
 
 ***
-## 알람 일정 관련 API
+## 일정 관련 API
 
 ***
 ### `GET` Get Today Checked   
