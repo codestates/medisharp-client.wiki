@@ -1,0 +1,1 @@
+[주요 기능별 시연 GIF](https://www.notion.so/2-Medi-Yag-Olim-f83b1c3112a840cb918a0de152915cb0#9535c6225b224d50b4a9908c894c2ae5)
