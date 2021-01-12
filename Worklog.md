@@ -82,11 +82,8 @@
     - 일정 등록 시, 촬영된 약 이미지 캐싱처리
     - 일정 push 기능 구현
     - error alert창 추가
-   4. deploy
-    - dev 단계
-        - heroku, clear DB
-    - prod 단계
-        - AWS, iwinv
+   4. DevOps
+    - dev 단계: heroku, clear DB 사용
 
 </div>
 </details>
@@ -127,6 +124,13 @@
         - 알람수정 페이지, 약통 페이지, 약 상세 페이지, Mypage에 필요한 데이터 API 연동 및 랜더링
         - 개인정보 수정, 약 삭제에 필요한 데이터 API 연동
         - 로그아웃 기능
-        - Push notification 초기세팅   
+        - Push notification 초기세팅 
+    5. DevOps
+        - dev 단계
+         - heroku, clear DB
+        - prod 단계
+         - AWS, iwinv
+
+
 </div>
 </details>
