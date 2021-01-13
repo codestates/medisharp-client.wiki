@@ -543,33 +543,62 @@ ex)
 ## 일정 관련 API
 
 ***
-### `GET` Get Today Checked   
+### `GET` Get Today Alarm Checked   
 > main_status page에 들어가자마자 GET 요청을 보내어 <관리 메세지(ex. 어제는 총 6알 중 6알을 복용하셨군요)>를    
-계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.    
+계산하기 위해 일주일간 등록된 모든 알람의 check(bool) 값 데이터를 응답해주는 API이다.  
+> 또한 오늘의 알람 리스트도 응답해준다  
 
-`http://127.0.0.1:5000/schedules-dates/check/today`   
+`http://127.0.0.1:5000/schedules-dates/today`   
 
 📥 Request
 ```
-start_day: moment().subtract(8, 'd').format('YYYY-MM-DD'),
-end_day: moment().subtract(1, 'd').format('YYYY-MM-DD'),
+startDay: moment().subtract(8, 'd').format('YYYY-MM-DD'),
+endDay: moment().subtract(1, 'd').format('YYYY-MM-DD'),
+date: moment().format('YYYY-MM-DD'),
 users_id: 인증방식으로 세션 유지되는 users_id 인증값
 ```
 📤 Response   
 - 200: OK   
 ```
-일주일치 
 {
     "status": "OK",
     "message": "Successfully get today checked.",
-    "results": [
-        {
-            "check": true
-        },
-        {
-            "check": true
-        }
-    ]
+    "results": {
+        "todayCheck": [
+            {
+                "check": false
+            },
+            {
+                "check": false
+            },
+            {
+                "check": false
+            },
+            {
+                "check": false
+            }
+        ],
+        "todayAlarm": [
+            {
+                "schedules_common_id": 2,
+                "title": "테스트",
+                "cycle": 1,
+                "memo": "테스트",
+                "time": "17:15",
+                "check": false,
+                "push": "d1cbf93e-8aa7-4842-aa7a-65ef452986e3"
+            },
+            {
+                "schedules_common_id": 1,
+                "title": "테스트",
+                "cycle": 1,
+                "memo": "테스트",
+                "time": "18:00",
+                "check": false,
+                "push": "993e17d8-f8a4-4aed-8ea4-3467e4696506"
+            }
+        ]
+    }
 }
 ```
 - 401: Unauthorized   
